@@ -195,26 +195,27 @@ body.dot-canvas {
 }
 
 .mobile-nav-card {
-  background: rgba(16, 18, 22, 0.96);
+  background: rgba(255, 255, 255, 0.96);
+  color: var(--ink);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
-  border: 1px solid rgba(255, 255, 255, 0.11);
+  border: 1px solid rgba(15, 17, 22, 0.1);
   border-radius: 18px;
   padding: 1.2rem 1.25rem 1.15rem;
-  box-shadow: 0 28px 65px rgba(0, 0, 0, 0.42);
+  box-shadow: 0 24px 60px rgba(15, 17, 22, 0.15);
 }
 
 .mobile-nav-eyebrow {
   font-family: var(--font-mono);
   font-size: 0.72rem;
   letter-spacing: 0.08em;
-  color: #8f96a6;
+  color: var(--ink-muted);
 }
 
 .mobile-nav-esc {
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  color: #a6aec2;
+  background: rgba(15, 17, 22, 0.06);
+  border: 1px solid rgba(15, 17, 22, 0.1);
+  color: var(--ink-muted);
   font-family: var(--font-mono);
   font-size: 0.68rem;
   padding: 0.2rem 0.55rem;
@@ -224,8 +225,8 @@ body.dot-canvas {
 }
 
 .mobile-nav-esc:hover {
-  background: rgba(255, 255, 255, 0.16);
-  color: #ffffff;
+  background: rgba(15, 17, 22, 0.12);
+  color: var(--ink);
 }
 
 .mobile-nav-item {
@@ -233,7 +234,7 @@ body.dot-canvas {
   align-items: center;
   justify-content: space-between;
   text-decoration: none;
-  color: #f3f5fa;
+  color: var(--ink);
   font-size: 1.04rem;
   font-weight: 500;
   padding: 0.78rem 0.6rem;
@@ -243,25 +244,25 @@ body.dot-canvas {
 
 .mobile-nav-item i {
   font-size: 1.2rem;
-  color: #9ba3b5;
+  color: var(--ink-muted);
   transition: color 0.16s ease;
 }
 
 .mobile-nav-num {
   font-family: var(--font-mono);
   font-size: 0.76rem;
-  color: #7c8496;
+  color: #8c93a6;
 }
 
 .mobile-nav-item:hover,
 .mobile-nav-item:focus-visible {
-  background: rgba(255, 255, 255, 0.07);
-  color: #ffffff;
+  background: rgba(59, 91, 255, 0.07);
+  color: var(--ink);
   transform: translateX(3px);
 }
 
 .mobile-nav-item:hover i {
-  color: var(--lime);
+  color: var(--blue);
 }
 
 /* ---------- Hero Canvas Section ---------- */
