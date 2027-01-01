@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kubo — Tableros Kanban que avanzan sin fricción</title>
+  <meta
+    name="description"
+    content="Kubo es la plataforma tipo Trello diseñada para equipos que quieren organizar tareas, automatizar flujos y entregar proyectos a tiempo."
+  />
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Bootstrap 5.3.3 CSS -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+    integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+    crossorigin="anonymous"
+  />
+
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body class="dot-canvas">
+  <!-- ===== TOP NAVIGATION ===== -->
+  <header class="kubo-header fixed-top">
+    <nav class="container-fluid px-3 px-md-5 py-3 d-flex align-items-center justify-content-between" aria-label="Navegación principal">
+      <a href="#inicio" class="kubo-brand text-decoration-none d-inline-flex align-items-center gap-2">
+        <span class="kubo-logo-mark" aria-hidden="true">
+          <span></span><span></span><span></span><span></span>
+        </span>
+        <span class="fw-semibold">Kubo</span>
+      </a>
+
+      <div class="d-flex align-items-center gap-3 gap-md-4">
+        <a href="#tablero" class="kubo-nav-link d-none d-lg-inline-block">Tablero</a>
+        <a href="#proceso" class="kubo-nav-link d-none d-lg-inline-block">Proceso</a>
+        <a href="#funciones" class="kubo-nav-link d-none d-lg-inline-block">Funciones</a>
+
+        <a href="#invitar" class="status-pill text-decoration-none d-inline-flex align-items-center gap-2">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>Beta abierta — Gratis</span>
+        </a>
+
+        <span class="kubo-meta d-none d-md-inline">Tableros Kanban · Tiempo real</span>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ===== HERO CANVAS SECTION (Ref 1) ===== -->
+    <section id="inicio" class="hero-canvas position-relative overflow-hidden d-flex flex-column justify-content-center align-items-center">
+      <!-- Floating Canvas Preview Cards -->
+      <div class="floating-layer" aria-hidden="true">
+        <!-- Top subtle blurred card -->
+        <figure class="float-card float-card--top-center is-blurred" data-depth="0.025">
+          <figcaption class="float-card__meta">
+            <span>00 Radar</span>
+            <span>Métricas</span>
+          </figcaption>
+          <div class="float-card__frame">
+            <img src="assets/img/card-desktop.jpg" alt="" loading="eager" />
+          </div>
+        </figure>
+
+        <!-- 01 Mobile (Sharp) -->
+        <figure class="float-card float-card--01" data-depth="0.04">
+          <figcaption class="float-card__meta">
+            <span>01 Tableros</span>
+            <span>Mobile</span>
+          </figcaption>
+          <div class="float-card__frame">
+            <img src="assets/img/card-mobile.jpg" alt="Vista móvil de tableros Kanban en Kubo" loading="eager" />
+          </div>
+        </figure>
+
+        <!-- 02 Desktop (Sharp) -->
+        <figure class="float-card float-card--02" data-depth="0.035">
+          <figcaption class="float-card__meta">
+            <span>02 Sprints</span>
+            <span>SaaS</span>
+          </figcaption>
+          <div class="float-card__frame">
+            <img src="assets/img/card-desktop.jpg" alt="Panel de sprints y analítica en modo oscuro en Kubo" loading="eager" />
+          </div>
+        </figure>
+
+        <!-- Left peeking blurred card -->
+        <figure class="float-card float-card--left-peek is-blurred" data-depth="0.02">
+          <figcaption class="float-card__meta">
+            <span>06 Sync</span>
+            <span>API</span>
+          </figcaption>
+          <div class="float-card__frame">
+            <img src="assets/img/card-collab.jpg" alt="" loading="lazy" />
+          </div>
+        </figure>
+
+        <!-- 03 Workflow (Soft blur) -->
+        <figure class="float-card float-card--03 is-blurred" data-depth="0.03">
+          <figcaption class="float-card__meta">
+            <span>03 Flujos</span>
+            <span>Automatiza</span>
+          </figcaption>
+          <div class="float-card__frame">
+            <img src="assets/img/card-workflow.jpg" alt="Tarjetas y flujos de trabajo automatizados" loading="lazy" />
+          </div>
+        </figure>
+
+        <!-- 04 Ritmo (Soft blur) -->
+        <figure class="float-card float-card--04 is-blurred" data-depth="0.045">
+          <figcaption class="float-card__meta">
+            <span>04 Equipo</span>
+            <span>Cultura</span>
+          </figcaption>
+          <div class="float-card__frame">
+            <img src="assets/img/card-speed.jpg" alt="Colaboración en equipo ágil y amigable" loading="lazy" />
+          </div>
+        </figure>
+
+        <!-- 05 Orbit / Vistas (Medium sharp) -->
+        <figure class="float-card float-card--05" data-depth="0.03">
+          <figcaption class="float-card__meta">
+            <span>05 Vistas</span>
+            <span>Tiempo real</span>
+          </figcaption>
+          <div class="float-card__frame">
+            <img src="assets/img/card-collab.jpg" alt="Componentes interactivos de tableros en Kubo" loading="lazy" />
+          </div>
+        </figure>
+      </div>
+
+      <!-- Center Hero Content -->
+      <div class="container position-relative z-2 text-center hero-center">
+        <h1 class="hero-title mx-auto">
+          <span class="d-block">Organiza proyectos que</span>
+
+          <span class="selection-wrapper d-inline-block mt-2 mt-md-3">
+            <!-- Coral cursor tag -->
+            <span class="cursor-tag cursor-tag--orange" aria-hidden="true">
+              <svg class="cursor-arrow" viewBox="0 0 16 16" fill="none">
+                <path d="M2 1.5L13.5 7.2L8.4 8.7L6.8 13.8L2 1.5Z" fill="#FF5A36" stroke="#FFFFFF" stroke-width="1.2" />
+              </svg>
+              <span>Producto</span>
+            </span>
+
+            <!-- Blue Figma Selection Frame -->
+            <span class="selection-box" id="heroVariantBox">
+              <span class="handle handle--tl" aria-hidden="true"></span>
+              <span class="handle handle--tr" aria-hidden="true"></span>
+              <span class="handle handle--bl" aria-hidden="true"></span>
+              <span class="handle handle--br" aria-hidden="true"></span>
+              <span id="heroVariantText" class="selection-text">avanzan solos.</span>
+            </span>
+
+            <!-- Interactive Variant Switcher Pill -->
+            <button
+              type="button"
+              id="variantToggleBtn"
+              class="variant-pill"
+              title="Haz clic para cambiar la frase"
+              aria-label="Cambiar variante del titular"
+            >
+              Vista <span id="variantCounter">1 / 3</span>
+            </button>
+
+            <!-- Blue collaborator cursor -->
+            <span class="cursor-tag cursor-tag--blue" aria-hidden="true">
+              <svg class="cursor-arrow" viewBox="0 0 16 16" fill="none">
+                <path d="M2 1.5L13.5 7.2L8.4 8.7L6.8 13.8L2 1.5Z" fill="#3B5BFF" stroke="#FFFFFF" stroke-width="1.2" />
+              </svg>
+              <span>Sofía</span>
+            </span>
+          </span>
+        </h1>
+
+        <p class="hero-subtitle mx-auto mt-4">
+          Tableros Kanban, automatizaciones y vista en tiempo real para que tu
+          equipo convierta ideas complejas en entregas rápidas.
+        </p>
+
+        <div class="d-flex flex-wrap justify-content-center gap-3 mt-4 pt-1">
+          <a href="#invitar" class="btn btn-kubo-dark">Empezar gratis</a>
+          <a href="#tablero" class="btn btn-kubo-light">Probar tablero</a>
+        </div>
+
+        <!-- Mobile-only compact showcase grid -->
+        <div class="row g-3 mt-5 d-lg-none hero-mobile-gallery">
+          <div class="col-6">
+            <div class="mobile-preview-card">
+              <img src="assets/img/card-mobile.jpg" alt="Kubo en móvil" class="img-fluid rounded-3" />
+              <span class="mobile-preview-label">01 Tableros</span>
+            </div>
+          </div>
+          <div class="col-6">
+            <div class="mobile-preview-card">
+              <img src="assets/img/card-desktop.jpg" alt="Sprints en Kubo" class="img-fluid rounded-3" />
+              <span class="mobile-preview-label">02 Sprints</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom scroll indicator -->
+      <a href="#tablero" class="scroll-hint text-decoration-none position-relative z-2">
+        Desliza para explorar
+      </a>
+    </section>
+
+    <!-- ===== INTERACTIVE MINI-KANBAN PREVIEW ===== -->
+    <section id="tablero" class="py-5 my-md-4">
+      <div class="container">
+        <div class="d-flex flex-column flex-md-row align-items-md-end justify-content-between gap-3 mb-4">
+          <div>
+            <div class="eyebrow-row mb-2">
+              <span class="eyebrow-num">01</span>
+              <span class="eyebrow-label">TABLERO INTERACTIVO</span>
+            </div>
+            <h2 class="section-title-light mb-1">Muévelo como en Trello, más rápido.</h2>
+            <p class="section-sub-light mb-0">Haz clic en cualquier flecha o agrega una tarjeta para probar el flujo en vivo.</p>
+          </div>
+
+          <form id="addTaskForm" class="d-flex gap-2 add-task-form" autocomplete="off">
+            <input
+              type="text"
+              id="newTaskInput"
+              class="form-control kubo-input-light"
+              placeholder="Nueva tarjeta..."
+              maxlength="48"
+              aria-label="Título de nueva tarjeta"
+            />
+            <button type="submit" class="btn btn-kubo-dark flex-shrink-0">+ Añadir</button>
+          </form>
+        </div>
+
+        <div class="kanban-frame p-3 p-md-4">
+          <div class="row g-3" id="kanbanBoard">
+            <!-- Column: Backlog -->
+            <div class="col-12 col-md-4">
+              <div class="kanban-col" data-col="backlog">
+                <div class="kanban-col__head d-flex align-items-center justify-content-between mb-3">
+                  <span class="d-inline-flex align-items-center gap-2">
+                    <span class="col-dot col-dot--slate"></span>
+                    <span class="fw-semibold">Por hacer</span>
+                  </span>
+                  <span class="col-count" data-count-for="backlog">2</span>
+                </div>
+                <div class="kanban-cards d-flex flex-column gap-2" data-list="backlog"></div>
+              </div>
+            </div>
+
+            <!-- Column: En progreso -->
+            <div class="col-12 col-md-4">
+              <div class="kanban-col kanban-col--active" data-col="progress">
+                <div class="kanban-col__head d-flex align-items-center justify-content-between mb-3">
+                  <span class="d-inline-flex align-items-center gap-2">
+                    <span class="col-dot col-dot--blue"></span>
+                    <span class="fw-semibold">En progreso</span>
+                  </span>
+                  <span class="col-count" data-count-for="progress">2</span>
+                </div>
+                <div class="kanban-cards d-flex flex-column gap-2" data-list="progress"></div>
+              </div>
+            </div>
+
+            <!-- Column: Hecho -->
+            <div class="col-12 col-md-4">
+              <div class="kanban-col" data-col="done">
+                <div class="kanban-col__head d-flex align-items-center justify-content-between mb-3">
+                  <span class="d-inline-flex align-items-center gap-2">
+                    <span class="col-dot col-dot--lime"></span>
+                    <span class="fw-semibold">Hecho</span>
+                  </span>
+                  <span class="col-count" data-count-for="done">1</span>
+                </div>
+                <div class="kanban-cards d-flex flex-column gap-2" data-list="done"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== DARK PROCESS SECTION (Ref 3) ===== -->
+    <section id="proceso" class="py-4 py-md-5 px-2 px-md-4">
+      <div class="container-fluid container-xxl px-0">
+        <div class="process-shell">
+          <div class="eyebrow-row mb-3">
+            <span class="eyebrow-num">02</span>
+            <span class="eyebrow-label eyebrow-label--dark">PROCESO</span>
+          </div>
+
+          <h2 class="process-title mb-1">Cómo avanza un proyecto en Kubo.</h2>
+          <p class="process-subtitle mb-5">Cuatro columnas, un solo equipo, cero brechas de entrega.</p>
+
+          <div class="row g-3 g-lg-4" id="processSteps">
+            <!-- Step 01 -->
+            <div class="col-12 col-md-6 col-lg-3">
+              <article class="process-card h-100" data-step="0" tabindex="0" role="button" aria-pressed="false">
+                <div class="process-card__meta d-flex justify-content-between align-items-center mb-3">
+                  <span class="step-label">01 Captura</span>
+                  <span class="step-week">Paso 1</span>
+                </div>
+                <h3 class="process-card__title">Ordena el caos</h3>
+                <p class="process-card__desc">
+                  Convierte mensajes, notas y requerimientos en tarjetas listas para priorizar.
+                </p>
+                <div class="d-flex flex-wrap gap-2 mt-auto pt-3">
+                  <span class="tag-pill">Backlog</span>
+                  <span class="tag-pill">Etiquetas</span>
+                </div>
+                <span class="here-badge" aria-hidden="true">Estás aquí</span>
+              </article>
+            </div>
+
+            <!-- Step 02 -->
+            <div class="col-12 col-md-6 col-lg-3">
+              <article class="process-card h-100" data-step="1" tabindex="0" role="button" aria-pressed="false">
+                <div class="process-card__meta d-flex justify-content-between align-items-center mb-3">
+                  <span class="step-label">02 Define</span>
+                  <span class="step-week">Paso 2</span>
+                </div>
+                <h3 class="process-card__title">Alinea la meta</h3>
+                <p class="process-card__desc">
+                  Asigna responsables, fechas límite y checklists claros en segundos.
+                </p>
+                <div class="d-flex flex-wrap gap-2 mt-auto pt-3">
+                  <span class="tag-pill">Sprints</span>
+                  <span class="tag-pill">Prioridad</span>
+                </div>
+                <span class="here-badge" aria-hidden="true">Estás aquí</span>
+              </article>
+            </div>
+
+            <!-- Step 03 (Active by default like reference) -->
+            <div class="col-12 col-md-6 col-lg-3">
+              <article class="process-card is-active h-100" data-step="2" tabindex="0" role="button" aria-pressed="true">
+                <div class="process-card__meta d-flex justify-content-between align-items-center mb-3">
+                  <span class="step-label">03 Ejecuta</span>
+                  <span class="step-week">Paso 3</span>
+                </div>
+                <h3 class="process-card__title">Hazlo realidad</h3>
+                <p class="process-card__desc">
+                  Mueve tarjetas en tiempo real con comentarios, archivos y automatizaciones.
+                </p>
+                <div class="d-flex flex-wrap gap-2 mt-auto pt-3">
+                  <span class="tag-pill">Kanban</span>
+                  <span class="tag-pill">Sync</span>
+                  <span class="tag-pill">Reglas</span>
+                </div>
+                <span class="here-badge">Estás aquí</span>
+              </article>
+            </div>
+
+            <!-- Step 04 -->
+            <div class="col-12 col-md-6 col-lg-3">
+              <article class="process-card h-100" data-step="3" tabindex="0" role="button" aria-pressed="false">
+                <div class="process-card__meta d-flex justify-content-between align-items-center mb-3">
+                  <span class="step-label">04 Entrega</span>
+                  <span class="step-week">Paso 4</span>
+                </div>
+                <h3 class="process-card__title">Lanza sin estrés</h3>
+                <p class="process-card__desc">
+                  Cierra el ciclo con métricas de velocidad, historial y aprobación del equipo.
+                </p>
+                <div class="d-flex flex-wrap gap-2 mt-auto pt-3">
+                  <span class="tag-pill">Reportes</span>
+                  <span class="tag-pill">QA</span>
+                </div>
+                <span class="here-badge" aria-hidden="true">Estás aquí</span>
+              </article>
+            </div>
+          </div>
+
+          <div class="process-footer mt-5 pt-2 d-flex flex-wrap gap-2 gap-md-3">
+            <span>Equipos de 2 a 200 personas</span>
+            <span class="opacity-50">·</span>
+            <span>100% en la nube</span>
+            <span class="opacity-50">·</span>
+            <span>Plan gratis disponible para siempre</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== COMPACT FEATURES STRIP ===== -->
+    <section id="funciones" class="py-5 my-md-3">
+      <div class="container">
+        <div class="eyebrow-row mb-2">
+          <span class="eyebrow-num">03</span>
+          <span class="eyebrow-label">CAPACIDADES</span>
+        </div>
+        <h2 class="section-title-light mb-4">Todo lo esencial, sin ruido.</h2>
+
+        <div class="row g-3 g-md-4">
+          <div class="col-12 col-md-4">
+            <div class="feature-card h-100">
+              <div class="feature-card__img mb-3">
+                <img src="assets/img/card-workflow.jpg" alt="Automatización de tableros" class="img-fluid" />
+              </div>
+              <span class="feature-num">01 / Flujos</span>
+              <h3 class="feature-title mt-2">Automatiza lo repetitivo</h3>
+              <p class="feature-desc mb-0">
+                Crea reglas simples para asignar miembros, mover tarjetas y notificar cambios sin escribir código.
+              </p>
+            </div>
+          </div>
+
+          <div class="col-12 col-md-4">
+            <div class="feature-card h-100">
+              <div class="feature-card__img mb-3">
+                <img src="assets/img/card-collab.jpg" alt="Colaboración en tiempo real" class="img-fluid" />
+              </div>
+              <span class="feature-num">02 / Equipo</span>
+              <h3 class="feature-title mt-2">Colaboración en vivo</h3>
+              <p class="feature-desc mb-0">
+                Ve cursores, menciones y actualizaciones al instante sin recargar la página.
+              </p>
+            </div>
+          </div>
+
+          <div class="col-12 col-md-4">
+            <div class="feature-card h-100">
+              <div class="feature-card__img mb-3">
+                <img src="assets/img/card-speed.jpg" alt="Velocidad y simplicidad" class="img-fluid" />
+              </div>
+              <span class="feature-num">03 / Ritmo</span>
+              <h3 class="feature-title mt-2">Rápido desde el primer día</h3>
+              <p class="feature-desc mb-0">
+                Importa tus tableros de Trello en un clic y empieza a trabajar en menos de 2 minutos.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== DARK INVITE / CONTACT & GIANT WORDMARK FOOTER (Ref 2) ===== -->
+  <footer id="invitar" class="kubo-footer position-relative overflow-hidden">
+    <div class="footer-glow" aria-hidden="true"></div>
+
+    <div class="container position-relative z-2 pt-5 pb-4">
+      <div class="row align-items-start g-5 pt-4 pb-5">
+        <!-- Left column -->
+        <div class="col-12 col-lg-6">
+          <div class="eyebrow-row mb-3">
+            <span class="eyebrow-num">05</span>
+            <span class="eyebrow-label eyebrow-label--dark">INVITAR</span>
+          </div>
+
+          <h2 class="footer-title mb-3">
+            Invita a tu equipo<br />a tu tablero.
+          </h2>
+
+          <p class="footer-subtitle mb-5">
+            Crea tu primer espacio gratis en segundos. Te enviaremos un enlace de
+            acceso directo para empezar a organizar tus tareas hoy.
+          </p>
+
+          <div class="cta-cursor-badge-wrap">
+            <svg class="cta-cursor-arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M3 2L20 11L11.5 13L9.5 21.5L3 2Z" fill="#3B5BFF" stroke="#FFFFFF" stroke-width="1.8" />
+            </svg>
+            <div class="cta-cursor-badge">
+              Nos vemos en el tablero.
+            </div>
+          </div>
+        </div>
+
+        <!-- Right column: Share / Invite Modal Card -->
+        <div class="col-12 col-lg-6 d-flex justify-content-lg-end">
+          <div class="share-modal w-100">
+            <div class="share-modal__head d-flex align-items-center justify-content-between mb-3">
+              <span class="fw-semibold text-white">Compartir &ldquo;Tu próximo proyecto&rdquo;</span>
+              <button type="button" id="copyLinkBtn" class="copy-link-btn">
+                Copiar enlace
+              </button>
+            </div>
+
+            <form id="inviteForm" class="d-flex flex-column flex-sm-row gap-2 mb-4" novalidate>
+              <div class="invite-input-wrap flex-grow-1 d-flex align-items-center">
+                <input
+                  type="email"
+                  id="inviteEmail"
+                  class="invite-input flex-grow-1"
+                  placeholder="hola@tuempresa.com"
+                  required
+                  aria-label="Correo electrónico para invitar"
+                />
+                <span class="invite-role-tag d-none d-sm-inline">puede editar</span>
+              </div>
+              <button type="submit" class="btn btn-lime flex-shrink-0">
+                Enviar invitación
+              </button>
+            </form>
+
+            <div id="inviteFeedback" class="invite-feedback mb-3 d-none" role="status"></div>
+
+            <div class="access-section-label mb-3">PERSONAS CON ACCESO</div>
+
+            <div id="accessList" class="d-flex flex-column gap-3 mb-4">
+              <div class="access-row d-flex align-items-center justify-content-between gap-2">
+                <div class="d-flex align-items-center gap-3 min-w-0">
+                  <span class="avatar-circle avatar-circle--orange">T</span>
+                  <div class="min-w-0">
+                    <div class="access-name">Tú</div>
+                    <div class="access-email text-truncate">tu@empresa.com</div>
+                  </div>
+                </div>
+                <span class="access-status flex-shrink-0">propietario</span>
+              </div>
+
+              <div class="access-row d-flex align-items-center justify-content-between gap-2">
+                <div class="d-flex align-items-center gap-3 min-w-0">
+                  <span class="avatar-circle avatar-circle--dark">K</span>
+                  <div class="min-w-0">
+                    <div class="access-name">Equipo Kubo</div>
+                    <div class="access-email text-truncate">Soporte y onboarding · responde el mismo día</div>
+                  </div>
+                </div>
+                <span class="access-status flex-shrink-0">invitación pendiente</span>
+              </div>
+            </div>
+
+            <div class="share-modal__footer pt-3 d-flex align-items-center justify-content-between flex-wrap gap-2">
+              <span class="share-modal__hint">¿Prefieres conversar?</span>
+              <button type="button" class="demo-link-btn" data-bs-toggle="modal" data-bs-target="#demoModal">
+                Agendar demo de 20 min
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Giant edge-to-edge brand wordmark -->
+      <div class="giant-wordmark-wrap text-center text-md-start">
+        <div class="giant-wordmark" aria-hidden="true">Kubo</div>
+      </div>
+
+      <!-- Bottom footer bar -->
+      <div class="footer-bottom pt-3 mt-2 d-flex flex-column flex-md-row align-items-center justify-content-between gap-3">
+        <span class="footer-copy">© 2027 Kubo</span>
+
+        <div class="d-flex flex-wrap justify-content-center gap-4">
+          <a href="#tablero" class="footer-link">Tablero</a>
+          <a href="#proceso" class="footer-link">Proceso</a>
+          <a href="#funciones" class="footer-link">Funciones</a>
+          <a href="#invitar" class="footer-link">Privacidad</a>
+        </div>
+
+        <a href="#inicio" class="footer-link">Volver arriba ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Demo Booking Modal -->
+  <div class="modal fade" id="demoModal" tabindex="-1" aria-labelledby="demoModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content demo-modal-content">
+        <div class="modal-header border-0 pb-1">
+          <h5 class="modal-title text-white fw-semibold" id="demoModalLabel">Agendar demo de 20 min</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body pt-2">
+          <p class="text-slate-muted small mb-3">
+            Te mostramos cómo migrar tus tableros actuales y automatizar el flujo de tu equipo en una llamada breve.
+          </p>
+          <form id="demoForm" class="d-flex flex-column gap-3">
+            <div>
+              <label for="demoName" class="form-label text-white small mb-1">Nombre</label>
+              <input type="text" id="demoName" class="form-control demo-input" placeholder="Tu nombre" required />
+            </div>
+            <div>
+              <label for="demoEmail" class="form-label text-white small mb-1">Correo de trabajo</label>
+              <input type="email" id="demoEmail" class="form-control demo-input" placeholder="nombre@empresa.com" required />
+            </div>
+            <button type="submit" class="btn btn-lime w-100 mt-1">Confirmar solicitud</button>
+          </form>
+          <div id="demoSuccess" class="demo-success d-none mt-3">
+            ¡Listo! Recibimos tu solicitud. Te enviaremos el enlace de la videollamada por correo.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap 5.3.3 JS Bundle -->
+  <script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+    crossorigin="anonymous"
+  ></script>
+
+  <!-- Custom JS -->
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
