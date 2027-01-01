@@ -1255,12 +1255,12 @@ body.dot-canvas {
 
 .footer-glow {
   position: absolute;
-  bottom: -180px;
+  bottom: -220px;
   left: 55%;
   transform: translateX(-50%);
-  width: min(900px, 120vw);
-  height: 520px;
-  background: radial-gradient(circle, rgba(59, 91, 255, 0.28) 0%, rgba(59, 91, 255, 0.08) 42%, transparent 72%);
+  width: min(1050px, 130vw);
+  height: 800px;
+  background: radial-gradient(ellipse at center, rgba(59, 91, 255, 0.28) 0%, rgba(59, 91, 255, 0.08) 42%, transparent 70%);
   pointer-events: none;
   z-index: 1;
 }
