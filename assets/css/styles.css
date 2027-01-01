@@ -1619,13 +1619,66 @@ body.dot-canvas {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+  position: relative;
+  overflow-x: hidden;
+}
+
+.auth-body::before,
+.auth-body::after {
+  content: "";
+  position: fixed;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+  filter: blur(72px);
+  will-change: transform;
+}
+
+.auth-body::before {
+  width: min(620px, 70vw);
+  height: min(620px, 70vw);
+  top: -180px;
+  left: -140px;
+  background: radial-gradient(circle, rgba(59, 91, 255, 0.22) 0%, rgba(59, 91, 255, 0.06) 48%, transparent 72%);
+  animation: authOrbDriftA 18s ease-in-out infinite alternate;
+}
+
+.auth-body::after {
+  width: min(560px, 65vw);
+  height: min(560px, 65vw);
+  bottom: -160px;
+  right: -120px;
+  background: radial-gradient(circle, rgba(255, 90, 54, 0.14) 0%, rgba(59, 91, 255, 0.1) 44%, transparent 72%);
+  animation: authOrbDriftB 22s ease-in-out infinite alternate;
+}
+
+@keyframes authOrbDriftA {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(110px, 75px, 0) scale(1.1);
+  }
+}
+
+@keyframes authOrbDriftB {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(-100px, -65px, 0) scale(1.12);
+  }
 }
 
 .auth-header {
+  position: relative;
+  z-index: 1;
   padding: 1rem 0;
 }
 
 .auth-shell {
+  position: relative;
+  z-index: 1;
   flex: 1 0 auto;
   display: flex;
   align-items: center;
@@ -1772,6 +1825,8 @@ body.dot-canvas {
 }
 
 .auth-footer {
+  position: relative;
+  z-index: 1;
   font-family: var(--font-mono);
   font-size: 0.72rem;
   color: var(--slate-muted);
