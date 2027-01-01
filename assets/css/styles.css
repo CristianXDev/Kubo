@@ -502,8 +502,8 @@ body.dot-canvas {
   border-radius: 6px;
   overflow: hidden;
   box-shadow: 0 12px 28px rgba(15, 17, 22, 0.14);
-  border: 1px solid rgba(15, 17, 22, 0.2);
-  background: linear-gradient(90deg, #0f1116 0%, #0f1116 34%, #25347a 50%, #dce3ff 64%, #ffffff 78%, #ffffff 100%);
+  border: 1px solid rgba(15, 17, 22, 0.18);
+  background: linear-gradient(90deg, #0f1116 0%, #0f1116 45%, #e6e7ec 55%, #ffffff 100%);
 }
 
 .hero-btn-group .btn {
