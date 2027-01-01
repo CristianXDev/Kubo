@@ -173,6 +173,21 @@
       colTasks.forEach((task) => {
         const card = document.createElement("div");
         card.className = "task-card";
+        card.draggable = editingTaskId !== task.id;
+        card.dataset.taskId = String(task.id);
+
+        card.addEventListener("dragstart", (e) => {
+          card.classList.add("is-dragging");
+          e.dataTransfer.effectAllowed = "move";
+          e.dataTransfer.setData("text/plain", String(task.id));
+        });
+
+        card.addEventListener("dragend", () => {
+          card.classList.remove("is-dragging");
+          document.querySelectorAll(".kanban-col.is-drag-over").forEach((col) => {
+            col.classList.remove("is-drag-over");
+          });
+        });
 
         // Header row: clickable tag + inline edit / delete buttons
         const topRow = document.createElement("div");
@@ -331,6 +346,37 @@
     });
   }
 
+  // ---------- Drag & Drop between Kanban columns ----------
+  document.querySelectorAll(".kanban-col[data-col]").forEach((colEl) => {
+    colEl.addEventListener("dragover", (e) => {
+      e.preventDefault();
+      e.dataTransfer.dropEffect = "move";
+      colEl.classList.add("is-drag-over");
+    });
+
+    colEl.addEventListener("dragleave", (e) => {
+      if (!colEl.contains(e.relatedTarget)) {
+        colEl.classList.remove("is-drag-over");
+      }
+    });
+
+    colEl.addEventListener("drop", (e) => {
+      e.preventDefault();
+      colEl.classList.remove("is-drag-over");
+      const taskId = Number(e.dataTransfer.getData("text/plain"));
+      const targetCol = colEl.dataset.col;
+      const task = tasks.find((t) => t.id === taskId);
+      if (task && targetCol && task.col !== targetCol) {
+        task.col = targetCol;
+        if (targetCol === "done") {
+          task.tag = "Listo";
+          task.tagClass = "task-tag--lime";
+        }
+        renderBoard();
+      }
+    });
+  });
+
   // ---------- Interactive Process Cards ----------
   const processCards = document.querySelectorAll(".process-card");
   const setActiveStep = (targetCard) => {
@@ -433,6 +479,21 @@
 
       inviteEmail.value = "";
       showInviteFeedback(`¡Invitación enviada a ${email}!`);
+    });
+  }
+
+  // ---------- Demo Modal Form ----------
+  const demoForm = document.getElementById("demoForm");
+  const demoSuccess = document.getElementById("demoSuccess");
+  if (demoForm && demoSuccess) {
+    demoForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      demoSuccess.classList.remove("d-none");
+      demoForm.reset();
+    });
+  }
+})();
+eFeedback(`¡Invitación enviada a ${email}!`);
     });
   }
 

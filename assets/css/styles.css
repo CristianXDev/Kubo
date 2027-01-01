@@ -869,6 +869,22 @@ body.dot-canvas {
   box-shadow: 0 10px 22px rgba(15, 17, 22, 0.08);
 }
 
+.task-card[draggable="true"] {
+  cursor: grab;
+}
+
+.task-card.is-dragging {
+  opacity: 0.45;
+  transform: scale(0.98);
+  cursor: grabbing;
+}
+
+.kanban-col.is-drag-over {
+  border-color: var(--blue);
+  border-style: dashed;
+  background: rgba(59, 91, 255, 0.07);
+}
+
 .task-tag {
   display: inline-flex;
   align-items: center;
