@@ -38,16 +38,18 @@ body.dot-canvas {
 
 /* ---------- Header / Nav ---------- */
 .kubo-header {
-  background: rgba(246, 246, 243, 0.84);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border-bottom: 1px solid rgba(15, 17, 22, 0.05);
-  transition: border-color 0.25s ease, background-color 0.25s ease;
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.25s ease, background-color 0.25s ease, backdrop-filter 0.25s ease;
   z-index: 1050;
 }
 
 .kubo-header.is-scrolled {
-  background: rgba(246, 246, 243, 0.95);
+  background: rgba(246, 246, 243, 0.78);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
   border-bottom-color: var(--border-light);
 }
 
@@ -98,6 +100,30 @@ body.dot-canvas {
 .kubo-nav-link:hover {
   color: var(--ink);
   background: rgba(15, 17, 22, 0.05);
+}
+
+/* Desktop Login & CTA Buttons */
+.btn-nav-login {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--ink);
+  background: transparent;
+  border: 1px solid rgba(15, 17, 22, 0.18);
+  border-radius: 4px;
+  padding: 0.38rem 0.78rem;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.btn-nav-login:hover,
+.btn-nav-login:focus-visible {
+  background: rgba(15, 17, 22, 0.06);
+  border-color: rgba(15, 17, 22, 0.32);
+  color: var(--ink);
+}
+
+.btn-nav-cta {
+  font-size: 0.8rem;
+  padding: 0.4rem 0.85rem;
 }
 
 /* ---------- Asymmetric Animated Hamburger Button (Ref 1 & 2) ---------- */
@@ -471,43 +497,50 @@ body.dot-canvas {
   box-shadow: 0 8px 22px rgba(226, 255, 79, 0.28);
 }
 
-/* Fused Hero CTA Button Group */
+/* Fused Hero CTA Button Group with Inner Gradient Blend */
 .hero-btn-group {
   border-radius: 6px;
   overflow: hidden;
-  box-shadow: 0 12px 28px rgba(15, 17, 22, 0.12);
-  border: 1px solid var(--ink);
-  background: var(--ink);
+  box-shadow: 0 12px 28px rgba(15, 17, 22, 0.14);
+  border: 1px solid rgba(15, 17, 22, 0.2);
+  background: linear-gradient(90deg, #0f1116 0%, #0f1116 34%, #25347a 50%, #dce3ff 64%, #ffffff 78%, #ffffff 100%);
 }
 
 .hero-btn-group .btn {
   border: none !important;
   border-radius: 0 !important;
   box-shadow: none !important;
+  background: transparent !important;
   margin: 0;
   white-space: nowrap;
-  padding: 0.68rem 1.25rem;
+  padding: 0.72rem 1.35rem;
+  transition: opacity 0.15s ease, filter 0.15s ease;
+}
+
+.hero-btn-group .btn-kubo-dark {
+  color: #ffffff !important;
+}
+
+.hero-btn-group .btn-kubo-light {
+  color: var(--ink) !important;
 }
 
 .hero-btn-group .btn:hover,
 .hero-btn-group .btn:focus-visible {
   transform: none;
-}
-
-.hero-btn-group .btn-kubo-light {
-  border-left: 1px solid rgba(15, 17, 22, 0.12) !important;
+  opacity: 0.88;
 }
 
 @media (max-width: 575.98px) {
   .hero-btn-group {
     width: 100%;
-    max-width: 340px;
+    max-width: 350px;
   }
 
   .hero-btn-group .btn {
     flex: 1 1 50%;
     font-size: 0.82rem;
-    padding: 0.68rem 0.65rem;
+    padding: 0.7rem 0.65rem;
     gap: 0.35rem !important;
   }
 }
@@ -1500,12 +1533,12 @@ body.dot-canvas {
   }
 
   .hero-title {
-    font-size: clamp(1.75rem, 7.6vw, 2.15rem);
-    line-height: 1.15;
+    font-size: clamp(2.15rem, 9.2vw, 2.55rem);
+    line-height: 1.12;
   }
 
   .hero-title__lead {
-    font-size: clamp(1.42rem, 6.4vw, 1.85rem);
+    font-size: clamp(1.85rem, 7.6vw, 2.25rem);
     white-space: nowrap;
   }
 
