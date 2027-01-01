@@ -365,11 +365,23 @@ body::-webkit-scrollbar,
   border: 1.5px solid #ffffff;
 }
 
+.dash-topbar > div:first-child {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.dash-topbar > div:last-child {
+  flex-shrink: 0;
+}
+
 .dash-breadcrumb {
   font-family: var(--font-mono);
   font-size: 0.74rem;
   color: var(--ink-muted);
   white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
 }
 
 .dash-breadcrumb strong {
@@ -1137,11 +1149,17 @@ body::-webkit-scrollbar,
   }
 
   .dash-search {
-    min-width: 180px;
+    min-width: 140px;
+    max-width: 220px;
   }
 }
 
 @media (max-width: 575.98px) {
+  .dash-topbar {
+    gap: 0.5rem;
+    padding: 0.65rem 0.75rem;
+  }
+
   .dash-kanban-grid {
     grid-template-columns: 1fr;
   }
