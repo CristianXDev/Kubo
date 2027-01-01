@@ -116,7 +116,8 @@
 
     document.querySelectorAll("[data-oauth]").forEach((btn) => {
       btn.addEventListener("click", () => {
-        showMsg(`Creando cuenta con ${btn.dataset.oauth} (demo UI).`);
+        showMsg(`Creando cuenta con ${btn.dataset.oauth}...`);
+        window.setTimeout(() => { window.location.href = "dashboard.html"; }, 650);
       });
     });
 
@@ -135,7 +136,8 @@
         showMsg("Las contraseñas no coinciden.", true);
         return;
       }
-      showMsg(`¡Cuenta creada para ${name}! Ya puedes iniciar sesión.`);
+      showMsg(`¡Cuenta creada para ${name}! Abriendo tu panel...`);
+      window.setTimeout(() => { window.location.href = "dashboard.html"; }, 750);
     });
   </script>
 </body>

@@ -114,7 +114,8 @@
 
     document.querySelectorAll("[data-oauth]").forEach((btn) => {
       btn.addEventListener("click", () => {
-        showMsg(`Continuando con ${btn.dataset.oauth} (demo UI).`);
+        showMsg(`Continuando con ${btn.dataset.oauth}...`);
+        window.setTimeout(() => { window.location.href = "dashboard.html"; }, 650);
       });
     });
 
@@ -127,6 +128,7 @@
         return;
       }
       showMsg(`¡Listo! Sesión iniciada como ${email}. Redirigiendo...`);
+      window.setTimeout(() => { window.location.href = "dashboard.html"; }, 750);
     });
   </script>
 </body>
