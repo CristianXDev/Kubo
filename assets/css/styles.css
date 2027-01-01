@@ -297,22 +297,31 @@ body.dot-canvas {
 
 .selection-box {
   position: relative;
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   border: 2px solid var(--blue);
   background: rgba(59, 91, 255, 0.04);
   padding: 0.04em 0.24em 0.09em;
   border-radius: 2px;
+  white-space: nowrap;
+  transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.35s ease;
 }
 
 .selection-text {
   color: var(--blue);
-  transition: opacity 0.22s ease, transform 0.22s ease;
+  transition:
+    opacity 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.32s ease;
   display: inline-block;
+  will-change: opacity, transform, filter;
 }
 
 .selection-text.is-switching {
   opacity: 0;
-  transform: translateY(7px);
+  transform: translateY(10px);
+  filter: blur(4px);
 }
 
 .handle {

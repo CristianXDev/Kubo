@@ -62,12 +62,34 @@
   const cycleVariant = () => {
     if (!variantText || !variantCounter) return;
     variantIdx = (variantIdx + 1) % variants.length;
+
+    const prevWidth = variantBox ? variantBox.getBoundingClientRect().width : null;
+    if (variantBox && prevWidth) {
+      variantBox.style.width = `${prevWidth}px`;
+    }
+
     variantText.classList.add("is-switching");
     window.setTimeout(() => {
       variantText.textContent = variants[variantIdx];
       variantCounter.textContent = `${variantIdx + 1} / ${variants.length}`;
-      variantText.classList.remove("is-switching");
-    }, 200);
+
+      if (variantBox) {
+        variantBox.style.width = "auto";
+        const nextWidth = variantBox.getBoundingClientRect().width;
+        if (prevWidth) {
+          variantBox.style.width = `${prevWidth}px`;
+          void variantBox.offsetWidth;
+          variantBox.style.width = `${nextWidth}px`;
+          window.setTimeout(() => {
+            variantBox.style.width = "";
+          }, 480);
+        }
+      }
+
+      window.requestAnimationFrame(() => {
+        variantText.classList.remove("is-switching");
+      });
+    }, 300);
   };
 
   const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
