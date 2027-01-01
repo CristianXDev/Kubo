@@ -1,7 +1,7 @@
 (() => {
   "use strict";
 
-  const STORAGE_KEY = "kubo_dashboard_state_v1";
+  const STORAGE_KEY = "kubo_dashboard_state_v2";
   const COL_ORDER = ["backlog", "progress", "review", "done"];
   const COL_LABELS = {
     backlog: "Por hacer",
@@ -26,28 +26,52 @@
     LC: { name: "Lucas", cls: "dash-avatar--purple" }
   };
 
-  const BOARDS_META = {
-    producto: {
-      name: "Producto Web",
-      eyebrow: "SPRINT 04 · ACTIVO",
-      desc: "Organiza lanzamientos, arrastra tarjetas entre columnas y mantén al equipo alineado."
-    },
-    movil: {
-      name: "App Móvil",
-      eyebrow: "BETA 1.2 · iOS & ANDROID",
-      desc: "Seguimiento de gestos táctiles, notificaciones push y rendimiento en dispositivos."
-    },
-    marketing: {
-      name: "Marketing Q1",
-      eyebrow: "CAMPAÑA · EN CURSO",
-      desc: "Planificación de contenidos, lanzamiento en Product Hunt y correos de bienvenida."
-    }
-  };
-
   const createDefaultState = () => ({
     activeBoard: "producto",
     activeView: "overview",
-    nextId: 20,
+    nextId: 30,
+    unreadAlerts: true,
+    boards: [
+      {
+        id: "producto",
+        name: "Producto Web",
+        color: "blue",
+        eyebrow: "SPRINT 04 · ACTIVO",
+        desc: "Organiza lanzamientos, arrastra tarjetas entre columnas y mantén al equipo alineado."
+      },
+      {
+        id: "movil",
+        name: "App Móvil",
+        color: "orange",
+        eyebrow: "BETA 1.2 · iOS & ANDROID",
+        desc: "Seguimiento de gestos táctiles, notificaciones push y rendimiento en dispositivos."
+      },
+      {
+        id: "marketing",
+        name: "Marketing Q1",
+        color: "emerald",
+        eyebrow: "CAMPAÑA · EN CURSO",
+        desc: "Planificación de contenidos, lanzamiento en Product Hunt y correos de bienvenida."
+      }
+    ],
+    completedProjects: [
+      {
+        id: "done-landing",
+        name: "Landing Kubo v1",
+        color: "emerald",
+        desc: "Hero animado, tablero Kanban interactivo y páginas de autenticación.",
+        finishedAt: "28 Dic 2026",
+        tasksCount: 14
+      },
+      {
+        id: "done-brand",
+        name: "Identidad Visual",
+        color: "purple",
+        desc: "Paleta de colores, logotipo tesseract y sistema de iconos.",
+        finishedAt: "18 Dic 2026",
+        tasksCount: 9
+      }
+    ],
     tasksByBoard: {
       producto: [
         { id: 1, title: "Definir sistema de permisos por rol", tag: "Producto", col: "backlog", assignee: "AN", due: "10 Ene" },
@@ -117,7 +141,9 @@
       const raw = window.localStorage.getItem(STORAGE_KEY);
       if (!raw) return createDefaultState();
       const parsed = JSON.parse(raw);
-      if (!parsed || !parsed.tasksByBoard) return createDefaultState();
+      if (!parsed || !Array.isArray(parsed.boards) || !parsed.tasksByBoard) {
+        return createDefaultState();
+      }
       return parsed;
     } catch {
       return createDefaultState();
@@ -132,13 +158,14 @@
     try {
       window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     } catch {
-      // Ignore storage quota errors
+      // Ignore storage errors
     }
   };
 
   const logActivity = (user, text) => {
     state.activity.unshift({ user, text, time: "Ahora" });
     state.activity = state.activity.slice(0, 6);
+    state.unreadAlerts = true;
   };
 
   const getTagClass = (label) => {
@@ -146,7 +173,27 @@
     return found ? found.cls : "";
   };
 
+  const getActiveBoardMeta = () => {
+    return state.boards.find((b) => b.id === state.activeBoard) || state.boards[0] || {
+      id: "default",
+      name: "Sin proyecto",
+      color: "blue",
+      eyebrow: "VACÍO",
+      desc: "Crea un nuevo proyecto para empezar a organizar tus tarjetas."
+    };
+  };
+
   const getBoardTasks = () => state.tasksByBoard[state.activeBoard] || [];
+
+  // ---------- Collapsible Sidebar Dropdown Groups ----------
+  document.querySelectorAll(".dash-nav-group__toggle").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const group = btn.closest(".dash-nav-group");
+      if (!group) return;
+      const collapsed = group.classList.toggle("is-collapsed");
+      btn.setAttribute("aria-expanded", String(!collapsed));
+    });
+  });
 
   // ---------- Sidebar Drawer (Mobile) ----------
   const sidebar = document.getElementById("dashSidebar");
@@ -164,13 +211,90 @@
   if (toggleBtn) toggleBtn.addEventListener("click", () => setSidebarOpen(true));
   if (closeBtn) closeBtn.addEventListener("click", () => setSidebarOpen(false));
   if (backdrop) backdrop.addEventListener("click", () => setSidebarOpen(false));
+
+  // ---------- Floating Notifications Popover ----------
+  const notifBtn = document.getElementById("notifBtn");
+  const notifPopover = document.getElementById("notifPopover");
+  const notifDot = document.getElementById("notifDot");
+  const notifClearBtn = document.getElementById("notifClearBtn");
+
+  const setNotifOpen = (open) => {
+    if (!notifPopover || !notifBtn) return;
+    notifPopover.classList.toggle("is-open", open);
+    notifBtn.setAttribute("aria-expanded", String(open));
+  };
+
+  if (notifBtn && notifPopover) {
+    notifBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const willOpen = !notifPopover.classList.contains("is-open");
+      setNotifOpen(willOpen);
+      if (willOpen) {
+        state.unreadAlerts = false;
+        saveState();
+        if (notifDot) notifDot.classList.add("d-none");
+      }
+    });
+
+    notifPopover.addEventListener("click", (e) => e.stopPropagation());
+    document.addEventListener("click", () => setNotifOpen(false));
+  }
+
+  if (notifClearBtn) {
+    notifClearBtn.addEventListener("click", () => {
+      state.unreadAlerts = false;
+      saveState();
+      if (notifDot) notifDot.classList.add("d-none");
+      setNotifOpen(false);
+    });
+  }
+
+  // Keyboard shortcuts
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") setSidebarOpen(false);
+    if (e.key === "Escape") {
+      setSidebarOpen(false);
+      setNotifOpen(false);
+    }
+    if (e.key === "/" && !["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement.tagName)) {
+      const searchEl = document.getElementById("taskSearchInput");
+      if (searchEl) {
+        e.preventDefault();
+        searchEl.focus();
+      }
+    }
   });
+
+  // ---------- Render Sidebar Board Switcher ----------
+  const renderBoardSwitcher = () => {
+    const list = document.getElementById("boardSwitcherList");
+    if (!list) return;
+    list.innerHTML = "";
+
+    state.boards.forEach((b) => {
+      const li = document.createElement("li");
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = `dash-nav-btn ${b.id === state.activeBoard ? "is-active" : ""}`.trim();
+      btn.dataset.board = b.id;
+      btn.innerHTML = `<span class="dash-nav-btn__left"><span class="dash-board-dot dash-board-dot--${b.color || "blue"}" aria-hidden="true"></span><span class="text-truncate"></span></span>`;
+      btn.querySelector(".text-truncate").textContent = b.name;
+      btn.addEventListener("click", () => {
+        state.activeBoard = b.id;
+        if (["automations", "team", "completed", "invite"].includes(state.activeView)) {
+          applyView("overview");
+        }
+        saveState();
+        renderAll();
+        setSidebarOpen(false);
+      });
+      li.appendChild(btn);
+      list.appendChild(li);
+    });
+  };
 
   // ---------- Render KPIs & Header ----------
   const renderHeaderAndKPIs = () => {
-    const meta = BOARDS_META[state.activeBoard] || BOARDS_META.producto;
+    const meta = getActiveBoardMeta();
     const tasks = getBoardTasks();
     const total = tasks.length;
     const progressCount = tasks.filter((t) => t.col === "progress" || t.col === "review").length;
@@ -195,6 +319,7 @@
     const kpiAutoCount = document.getElementById("kpiAutoCount");
     const sidebarTaskCount = document.getElementById("sidebarTaskCount");
     const sidebarAutoCount = document.getElementById("sidebarAutoCount");
+    const sidebarCompletedCount = document.getElementById("sidebarCompletedCount");
     const autoStatusBadge = document.getElementById("autoStatusBadge");
 
     if (kpiTotal) kpiTotal.textContent = String(total);
@@ -204,7 +329,10 @@
     if (kpiAutoCount) kpiAutoCount.textContent = String(activeAutos);
     if (sidebarTaskCount) sidebarTaskCount.textContent = String(total);
     if (sidebarAutoCount) sidebarAutoCount.textContent = String(activeAutos);
+    if (sidebarCompletedCount) sidebarCompletedCount.textContent = String(state.completedProjects.length);
     if (autoStatusBadge) autoStatusBadge.textContent = `${activeAutos} activas`;
+
+    if (notifDot) notifDot.classList.toggle("d-none", !state.unreadAlerts);
   };
 
   // ---------- Render Kanban Board ----------
@@ -264,7 +392,6 @@
           });
         });
 
-        // Top Row: tag + delete
         const top = document.createElement("div");
         top.className = "d-flex align-items-center justify-content-between gap-2";
 
@@ -272,17 +399,17 @@
         tagBtn.type = "button";
         tagBtn.className = `task-tag ${getTagClass(task.tag)}`.trim();
         tagBtn.title = "Clic para cambiar etiqueta";
-        tagBtn.textContent = task.tag;
+        tagBtn.innerHTML = `<i class="bx bx-tag-alt"></i><span></span>`;
+        tagBtn.querySelector("span").textContent = task.tag;
         tagBtn.addEventListener("click", () => {
           const idx = TAG_PRESETS.findIndex((p) => p.label === task.tag);
           const next = TAG_PRESETS[(idx + 1) % TAG_PRESETS.length];
           task.tag = next.label;
 
-          // Automation: Move to Done when tagged 'Listo'
           const autoDone = state.automations.find((a) => a.id === "auto-1");
           if (autoDone && autoDone.enabled && task.tag === "Listo" && task.col !== "done") {
             task.col = "done";
-            logActivity("⚡", `Regla automática movió "${task.title}" a Completado`);
+            logActivity("BOT", `movió "${task.title}" a Completado`);
           }
           saveState();
           renderAll();
@@ -293,7 +420,7 @@
         delBtn.className = "task-icon-btn task-icon-btn--delete";
         delBtn.title = "Eliminar tarjeta";
         delBtn.setAttribute("aria-label", `Eliminar ${task.title}`);
-        delBtn.innerHTML = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>`;
+        delBtn.innerHTML = `<i class="bx bx-trash"></i>`;
         delBtn.addEventListener("click", () => {
           state.tasksByBoard[state.activeBoard] = getBoardTasks().filter((t) => t.id !== task.id);
           logActivity("CX", `eliminó "${task.title}"`);
@@ -304,12 +431,10 @@
         top.appendChild(tagBtn);
         top.appendChild(delBtn);
 
-        // Title
         const title = document.createElement("p");
         title.className = "dash-task__title";
         title.textContent = task.title;
 
-        // Footer: Assignee + due date + quick move arrows
         const foot = document.createElement("div");
         foot.className = "dash-task__foot";
 
@@ -324,7 +449,8 @@
 
         const due = document.createElement("span");
         due.className = "dash-task__date";
-        due.textContent = task.due || "Sin fecha";
+        due.innerHTML = `<i class="bx bx-calendar"></i>`;
+        due.appendChild(document.createTextNode(task.due || "Sin fecha"));
 
         metaLeft.appendChild(avatar);
         metaLeft.appendChild(due);
@@ -337,8 +463,7 @@
           prevBtn.type = "button";
           prevBtn.className = "task-icon-btn";
           prevBtn.title = `Mover a ${COL_LABELS[COL_ORDER[colIndex - 1]]}`;
-          prevBtn.setAttribute("aria-label", `Mover a ${COL_LABELS[COL_ORDER[colIndex - 1]]}`);
-          prevBtn.innerHTML = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>`;
+          prevBtn.innerHTML = `<i class="bx bx-chevron-left"></i>`;
           prevBtn.addEventListener("click", () => moveTask(task.id, COL_ORDER[colIndex - 1]));
           moveBtns.appendChild(prevBtn);
         }
@@ -348,8 +473,7 @@
           nextBtn.type = "button";
           nextBtn.className = "task-icon-btn";
           nextBtn.title = `Mover a ${COL_LABELS[COL_ORDER[colIndex + 1]]}`;
-          nextBtn.setAttribute("aria-label", `Mover a ${COL_LABELS[COL_ORDER[colIndex + 1]]}`);
-          nextBtn.innerHTML = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>`;
+          nextBtn.innerHTML = `<i class="bx bx-chevron-right"></i>`;
           nextBtn.addEventListener("click", () => moveTask(task.id, COL_ORDER[colIndex + 1]));
           moveBtns.appendChild(nextBtn);
         }
@@ -372,11 +496,7 @@
       e.dataTransfer.dropEffect = "move";
       colEl.classList.add("is-drag-over");
     });
-
-    colEl.addEventListener("dragleave", () => {
-      colEl.classList.remove("is-drag-over");
-    });
-
+    colEl.addEventListener("dragleave", () => colEl.classList.remove("is-drag-over"));
     colEl.addEventListener("drop", (e) => {
       e.preventDefault();
       colEl.classList.remove("is-drag-over");
@@ -385,35 +505,129 @@
     });
   });
 
-  // ---------- Render Activity Feed ----------
+  // ---------- Render Activity Feed & Floating Alerts Popover ----------
+  const createActivityIcon = (userCode) => {
+    const isBot = userCode === "BOT";
+    const userObj = ASSIGNEES[userCode] || ASSIGNEES.CX;
+    const badge = document.createElement("span");
+    badge.className = `dash-avatar dash-avatar--sm ${isBot ? "dash-avatar--purple" : userObj.cls}`;
+    if (isBot) {
+      badge.innerHTML = `<i class="bx bx-bolt-circle" style="font-size: 0.9rem;"></i>`;
+    } else {
+      badge.textContent = userCode;
+    }
+    return { badge, label: isBot ? "Kubo Bot" : userObj.name };
+  };
+
   const renderActivity = () => {
     const feed = document.getElementById("activityFeed");
-    if (!feed) return;
-    feed.innerHTML = "";
-    state.activity.forEach((item) => {
-      const li = document.createElement("li");
-      li.className = "dash-activity-item";
-      const isAuto = item.user === "⚡";
-      const userObj = ASSIGNEES[item.user] || ASSIGNEES.CX;
+    const notifList = document.getElementById("notifList");
 
-      const badge = document.createElement("span");
-      badge.className = `dash-avatar dash-avatar--sm ${isAuto ? "dash-avatar--purple" : userObj.cls}`;
-      badge.textContent = isAuto ? "⚡" : item.user;
+    if (feed) {
+      feed.innerHTML = "";
+      state.activity.forEach((item) => {
+        const li = document.createElement("li");
+        li.className = "dash-activity-item";
+        const { badge, label } = createActivityIcon(item.user);
+        const body = document.createElement("div");
+        const strong = document.createElement("strong");
+        strong.textContent = label;
+        body.appendChild(strong);
+        body.appendChild(document.createTextNode(` ${item.text}`));
+        const time = document.createElement("span");
+        time.className = "dash-activity-time";
+        time.textContent = item.time;
+        body.appendChild(time);
+        li.appendChild(badge);
+        li.appendChild(body);
+        feed.appendChild(li);
+      });
+    }
 
-      const body = document.createElement("div");
-      const strong = document.createElement("strong");
-      strong.textContent = isAuto ? "Kubo Bot" : userObj.name;
-      body.appendChild(strong);
-      body.appendChild(document.createTextNode(` ${item.text}`));
+    if (notifList) {
+      notifList.innerHTML = "";
+      state.activity.forEach((item) => {
+        const li = document.createElement("li");
+        li.className = "dash-notif-item";
+        const { badge, label } = createActivityIcon(item.user);
+        const body = document.createElement("div");
+        const strong = document.createElement("strong");
+        strong.textContent = label;
+        body.appendChild(strong);
+        body.appendChild(document.createTextNode(` ${item.text}`));
+        const time = document.createElement("span");
+        time.className = "dash-activity-time";
+        time.textContent = item.time;
+        body.appendChild(time);
+        li.appendChild(badge);
+        li.appendChild(body);
+        notifList.appendChild(li);
+      });
+    }
+  };
 
-      const time = document.createElement("span");
-      time.className = "dash-activity-time";
-      time.textContent = item.time;
-      body.appendChild(time);
+  // ---------- Render Completed Projects ----------
+  const renderCompletedProjects = () => {
+    const grid = document.getElementById("completedProjectsGrid");
+    if (!grid) return;
+    grid.innerHTML = "";
 
-      li.appendChild(badge);
-      li.appendChild(body);
-      feed.appendChild(li);
+    if (state.completedProjects.length === 0) {
+      grid.innerHTML = `<div class="col-12"><div class="small text-muted fst-italic py-4 text-center">Aún no hay proyectos terminados.</div></div>`;
+      return;
+    }
+
+    state.completedProjects.forEach((proj) => {
+      const col = document.createElement("div");
+      col.className = "col-12 col-md-6 col-xl-4";
+      const card = document.createElement("div");
+      card.className = "project-card h-100";
+
+      const head = document.createElement("div");
+      head.className = "d-flex align-items-center justify-content-between gap-2 mb-2";
+      head.innerHTML = `<span class="d-inline-flex align-items-center gap-2"><span class="dash-board-dot dash-board-dot--${proj.color || "emerald"}"></span><strong class="small"></strong></span><span class="task-tag task-tag--lime"><i class="bx bx-check-circle"></i> Terminado</span>`;
+      head.querySelector("strong").textContent = proj.name;
+
+      const desc = document.createElement("p");
+      desc.className = "small text-muted mb-3 flex-grow-1";
+      desc.textContent = proj.desc || "Proyecto completado y archivado.";
+
+      const foot = document.createElement("div");
+      foot.className = "d-flex align-items-center justify-content-between pt-2 border-top";
+
+      const meta = document.createElement("span");
+      meta.className = "dash-task__date";
+      meta.innerHTML = `<i class="bx bx-calendar-check"></i> ${proj.finishedAt} · ${proj.tasksCount} tar.`;
+
+      const restoreBtn = document.createElement("button");
+      restoreBtn.type = "button";
+      restoreBtn.className = "btn btn-sm btn-outline-secondary d-inline-flex align-items-center gap-1";
+      restoreBtn.style.fontSize = "0.7rem";
+      restoreBtn.innerHTML = `<i class="bx bx-revision"></i> Reactivar`;
+      restoreBtn.addEventListener("click", () => {
+        state.completedProjects = state.completedProjects.filter((p) => p.id !== proj.id);
+        state.boards.push({
+          id: proj.id,
+          name: proj.name,
+          color: proj.color || "blue",
+          eyebrow: "REACTIVADO · ACTIVO",
+          desc: proj.desc || "Proyecto reactivado desde terminados."
+        });
+        if (!state.tasksByBoard[proj.id]) state.tasksByBoard[proj.id] = [];
+        state.activeBoard = proj.id;
+        logActivity("CX", `reactivó el proyecto "${proj.name}"`);
+        saveState();
+        applyView("overview");
+        renderAll();
+      });
+
+      foot.appendChild(meta);
+      foot.appendChild(restoreBtn);
+      card.appendChild(head);
+      card.appendChild(desc);
+      card.appendChild(foot);
+      col.appendChild(card);
+      grid.appendChild(col);
     });
   };
 
@@ -434,7 +648,7 @@
       icon.className = "auto-rule-icon";
       icon.style.background = rule.color;
       icon.style.color = rule.iconColor;
-      icon.innerHTML = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg>`;
+      icon.innerHTML = `<i class="bx bx-bolt-circle"></i>`;
 
       const textWrap = document.createElement("div");
       textWrap.className = "min-w-0";
@@ -446,27 +660,22 @@
       desc.textContent = rule.desc;
       textWrap.appendChild(title);
       textWrap.appendChild(desc);
-
       left.appendChild(icon);
       left.appendChild(textWrap);
 
       const label = document.createElement("label");
       label.className = "kubo-switch";
-      label.title = rule.enabled ? "Desactivar regla" : "Activar regla";
-
       const input = document.createElement("input");
       input.type = "checkbox";
       input.checked = rule.enabled;
       input.addEventListener("change", () => {
         rule.enabled = input.checked;
-        logActivity("⚡", `${rule.enabled ? "activó" : "pausó"} "${rule.title}"`);
+        logActivity("BOT", `${rule.enabled ? "activó" : "pausó"} "${rule.title}"`);
         saveState();
         renderAll();
       });
-
       const track = document.createElement("span");
       track.className = "kubo-switch__track";
-
       label.appendChild(input);
       label.appendChild(track);
 
@@ -482,18 +691,25 @@
     const secKpis = document.getElementById("sectionKpis");
     const secBoard = document.getElementById("sectionBoard");
     const secInsights = document.getElementById("sectionInsights");
+    const secCompleted = document.getElementById("sectionCompleted");
     const secAuto = document.getElementById("sectionAutomations");
     const secTeam = document.getElementById("sectionTeam");
+    const secInvite = document.getElementById("sectionInvite");
+    const completeBtn = document.getElementById("completeProjectBtn");
 
     document.querySelectorAll("[data-view]").forEach((btn) => {
       btn.classList.toggle("is-active", btn.dataset.view === view);
     });
 
-    if (secKpis) secKpis.classList.toggle("d-none", view === "automations" || view === "team");
-    if (secBoard) secBoard.classList.toggle("d-none", view === "automations" || view === "team");
+    const isProjectView = view === "overview" || view === "board";
+    if (secKpis) secKpis.classList.toggle("d-none", !isProjectView);
+    if (secBoard) secBoard.classList.toggle("d-none", !isProjectView);
     if (secInsights) secInsights.classList.toggle("d-none", view !== "overview");
+    if (secCompleted) secCompleted.classList.toggle("d-none", view !== "completed");
     if (secAuto) secAuto.classList.toggle("d-none", view !== "automations");
     if (secTeam) secTeam.classList.toggle("d-none", view !== "team");
+    if (secInvite) secInvite.classList.toggle("d-none", view !== "invite");
+    if (completeBtn) completeBtn.classList.toggle("d-none", !isProjectView);
 
     saveState();
     setSidebarOpen(false);
@@ -503,19 +719,108 @@
     btn.addEventListener("click", () => applyView(btn.dataset.view));
   });
 
-  // ---------- Board Switcher ----------
-  document.querySelectorAll("[data-board]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      state.activeBoard = btn.dataset.board;
-      document.querySelectorAll("[data-board]").forEach((b) => {
-        b.classList.toggle("is-active", b.dataset.board === state.activeBoard);
+  const goToInviteBtn = document.getElementById("goToInviteBtn");
+  if (goToInviteBtn) {
+    goToInviteBtn.addEventListener("click", () => applyView("invite"));
+  }
+
+  // ---------- Mark Project as Completed ----------
+  const completeProjectBtn = document.getElementById("completeProjectBtn");
+  if (completeProjectBtn) {
+    completeProjectBtn.addEventListener("click", () => {
+      if (state.boards.length <= 1) return;
+      const current = getActiveBoardMeta();
+      const tasksCount = getBoardTasks().length;
+      state.completedProjects.unshift({
+        id: current.id,
+        name: current.name,
+        color: current.color,
+        desc: current.desc,
+        finishedAt: "Hoy",
+        tasksCount
       });
-      if (state.activeView === "automations" || state.activeView === "team") {
-        applyView("overview");
-      }
+      state.boards = state.boards.filter((b) => b.id !== current.id);
+      state.activeBoard = state.boards[0].id;
+      logActivity("CX", `marcó "${current.name}" como proyecto terminado`);
       saveState();
+      applyView("completed");
       renderAll();
-      setSidebarOpen(false);
+    });
+  }
+
+  // ---------- New Project Form ----------
+  const newProjModalEl = document.getElementById("newProjectModal");
+  const bsNewProjModal = newProjModalEl && window.bootstrap ? new window.bootstrap.Modal(newProjModalEl) : null;
+  const newProjectForm = document.getElementById("newProjectForm");
+  if (newProjectForm) {
+    newProjectForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("newProjName").value.trim();
+      if (!name) return;
+      const desc = document.getElementById("newProjDesc").value.trim() || "Nuevo tablero de trabajo en Kubo.";
+      const color = document.getElementById("newProjColor").value || "blue";
+      const id = `proj-${Date.now()}`;
+
+      state.boards.push({
+        id,
+        name,
+        color,
+        eyebrow: "PROYECTO · NUEVO",
+        desc
+      });
+      state.tasksByBoard[id] = [];
+      state.activeBoard = id;
+      logActivity("CX", `creó el proyecto "${name}"`);
+      saveState();
+      applyView("overview");
+      renderAll();
+
+      newProjectForm.reset();
+      if (bsNewProjModal) bsNewProjModal.hide();
+    });
+  }
+
+  // ---------- Invite Member Form ----------
+  const inviteForm = document.getElementById("inviteMemberForm");
+  const inviteFeedback = document.getElementById("inviteFeedback");
+  const showInviteMsg = (msg) => {
+    if (!inviteFeedback) return;
+    inviteFeedback.textContent = msg;
+    inviteFeedback.classList.remove("d-none");
+  };
+
+  if (inviteForm) {
+    inviteForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const email = document.getElementById("inviteEmail").value.trim();
+      const role = document.getElementById("inviteRole").value;
+      if (!email) return;
+      logActivity("CX", `invitó a ${email} como ${role}`);
+      saveState();
+      renderActivity();
+      showInviteMsg(`Invitación enviada a ${email} con rol ${role}.`);
+      inviteForm.reset();
+    });
+  }
+
+  const copyInviteBtn = document.getElementById("copyInviteLinkBtn");
+  if (copyInviteBtn) {
+    copyInviteBtn.addEventListener("click", () => {
+      const link = `${window.location.origin}/register.html?invite=kubo`;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(link).catch(() => {});
+      }
+      showInviteMsg("Enlace de invitación copiado al portapapeles.");
+    });
+  }
+
+  // ---------- Modal Tag Chips ----------
+  const modalTagInput = document.getElementById("modalTaskTag");
+  document.querySelectorAll("#modalTagChips .modal-tag-chip").forEach((chip) => {
+    chip.addEventListener("click", () => {
+      document.querySelectorAll("#modalTagChips .modal-tag-chip").forEach((c) => c.classList.remove("is-selected"));
+      chip.classList.add("is-selected");
+      if (modalTagInput) modalTagInput.value = chip.dataset.modalTag;
     });
   });
 
@@ -560,11 +865,10 @@
       if (!title) return;
 
       const col = document.getElementById("modalTaskCol").value;
-      const tag = document.getElementById("modalTaskTag").value;
+      const tag = modalTagInput ? modalTagInput.value : "Producto";
       let assignee = document.getElementById("modalTaskAssignee").value;
       const due = document.getElementById("modalTaskDue").value.trim() || "Sin fecha";
 
-      // Automation: auto assign Backend tasks to Mateo
       const autoAssign = state.automations.find((a) => a.id === "auto-3");
       if (autoAssign && autoAssign.enabled && tag === "Backend") {
         assignee = "MT";
@@ -579,15 +883,17 @@
         due
       };
 
-      if (!state.tasksByBoard[state.activeBoard]) {
-        state.tasksByBoard[state.activeBoard] = [];
-      }
+      if (!state.tasksByBoard[state.activeBoard]) state.tasksByBoard[state.activeBoard] = [];
       state.tasksByBoard[state.activeBoard].unshift(task);
       logActivity(assignee, `creó "${title}" en ${COL_LABELS[col]}`);
       saveState();
       renderAll();
 
       newTaskForm.reset();
+      if (modalTagInput) modalTagInput.value = "Producto";
+      document.querySelectorAll("#modalTagChips .modal-tag-chip").forEach((c) => {
+        c.classList.toggle("is-selected", c.dataset.modalTag === "Producto");
+      });
       const dueInput = document.getElementById("modalTaskDue");
       if (dueInput) dueInput.value = "14 Ene";
       if (bsModal) bsModal.hide();
@@ -605,27 +911,15 @@
     });
   }
 
-  // ---------- Notifications ----------
-  const notifBtn = document.getElementById("notifBtn");
-  if (notifBtn) {
-    notifBtn.addEventListener("click", () => {
-      applyView("overview");
-      const feed = document.getElementById("activityFeed");
-      if (feed) feed.scrollIntoView({ behavior: "smooth", block: "center" });
-    });
-  }
-
   // ---------- Initial Render ----------
   const renderAll = () => {
+    renderBoardSwitcher();
     renderHeaderAndKPIs();
     renderBoard();
     renderActivity();
+    renderCompletedProjects();
     renderAutomations();
   };
-
-  document.querySelectorAll("[data-board]").forEach((b) => {
-    b.classList.toggle("is-active", b.dataset.board === state.activeBoard);
-  });
 
   applyView(state.activeView || "overview");
   renderAll();

@@ -6,7 +6,7 @@
   <title>Panel de control — Kubo</title>
   <meta
     name="description"
-    content="Gestiona tableros Kanban, automatizaciones y tareas de tu equipo desde el panel de Kubo."
+    content="Gestiona tableros Kanban, proyectos, automatizaciones y equipo desde el panel de Kubo."
   />
   <!-- Rotated Tesseract Inline SVG Favicon -->
   <link
@@ -23,6 +23,9 @@
     rel="stylesheet"
   />
 
+  <!-- Boxicons (matching index.html Kanban demo icons) -->
+  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet" />
+
   <!-- Bootstrap 5.3.3 CSS -->
   <link
     href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
@@ -33,7 +36,7 @@
 
   <!-- Kubo Shared + Dashboard Styles -->
   <link rel="stylesheet" href="assets/css/styles.css?v=6" />
-  <link rel="stylesheet" href="assets/css/dashboard.css?v=1" />
+  <link rel="stylesheet" href="assets/css/dashboard.css?v=2" />
 </head>
 <body class="dash-body">
   <div class="dash-layout">
@@ -54,80 +57,108 @@
           <span class="fw-semibold">Kubo</span>
         </a>
         <button type="button" id="dashSidebarClose" class="dash-icon-btn d-lg-none" aria-label="Cerrar menú lateral">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+          <i class="bx bx-x"></i>
         </button>
       </div>
 
-      <div class="dash-workspace-pill">
-        <span class="dash-workspace-dot" aria-hidden="true"></span>
-        <span>Kubo Studio · Plan Free</span>
+      <!-- Scrollable Navigation Area (hidden scrollbar) -->
+      <div class="dash-sidebar-scroll">
+        <!-- Group 1: Espacio -->
+        <div class="dash-nav-group" data-group="espacio">
+          <button type="button" class="dash-nav-group__toggle" aria-expanded="true">
+            <span>Espacio</span>
+            <i class="bx bx-chevron-down dash-nav-group__chevron"></i>
+          </button>
+          <div class="dash-nav-group__body">
+            <ul class="dash-nav-list">
+              <li>
+                <button type="button" class="dash-nav-btn is-active" data-view="overview">
+                  <span class="dash-nav-btn__left">
+                    <i class="bx bx-grid-alt"></i>
+                    <span>Resumen</span>
+                  </span>
+                </button>
+              </li>
+              <li>
+                <button type="button" class="dash-nav-btn" data-view="board">
+                  <span class="dash-nav-btn__left">
+                    <i class="bx bx-columns"></i>
+                    <span>Tablero Kanban</span>
+                  </span>
+                  <span id="sidebarTaskCount" class="dash-nav-badge">0</span>
+                </button>
+              </li>
+              <li>
+                <button type="button" class="dash-nav-btn" data-view="automations">
+                  <span class="dash-nav-btn__left">
+                    <i class="bx bx-bolt-circle"></i>
+                    <span>Automatizaciones</span>
+                  </span>
+                  <span id="sidebarAutoCount" class="dash-nav-badge">3</span>
+                </button>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Group 2: Proyectos -->
+        <div class="dash-nav-group" data-group="proyectos">
+          <button type="button" class="dash-nav-group__toggle" aria-expanded="true">
+            <span>Proyectos</span>
+            <i class="bx bx-chevron-down dash-nav-group__chevron"></i>
+          </button>
+          <div class="dash-nav-group__body">
+            <ul class="dash-nav-list mb-1" id="boardSwitcherList"></ul>
+            <ul class="dash-nav-list">
+              <li>
+                <button type="button" class="dash-nav-btn dash-nav-btn--accent" data-bs-toggle="modal" data-bs-target="#newProjectModal">
+                  <span class="dash-nav-btn__left">
+                    <i class="bx bx-plus-circle"></i>
+                    <span>Crear proyecto</span>
+                  </span>
+                </button>
+              </li>
+              <li>
+                <button type="button" class="dash-nav-btn" data-view="completed">
+                  <span class="dash-nav-btn__left">
+                    <i class="bx bx-check-shield"></i>
+                    <span>Proyectos terminados</span>
+                  </span>
+                  <span id="sidebarCompletedCount" class="dash-nav-badge">2</span>
+                </button>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Group 3: Equipo -->
+        <div class="dash-nav-group" data-group="equipo">
+          <button type="button" class="dash-nav-group__toggle" aria-expanded="true">
+            <span>Equipo</span>
+            <i class="bx bx-chevron-down dash-nav-group__chevron"></i>
+          </button>
+          <div class="dash-nav-group__body">
+            <ul class="dash-nav-list">
+              <li>
+                <button type="button" class="dash-nav-btn" data-view="team">
+                  <span class="dash-nav-btn__left">
+                    <i class="bx bx-group"></i>
+                    <span>Miembros</span>
+                  </span>
+                </button>
+              </li>
+              <li>
+                <button type="button" class="dash-nav-btn" data-view="invite">
+                  <span class="dash-nav-btn__left">
+                    <i class="bx bx-user-plus"></i>
+                    <span>Invitar al equipo</span>
+                  </span>
+                </button>
+              </li>
+            </ul>
+          </div>
+        </div>
       </div>
-
-      <p class="dash-nav-label mt-0">Espacio</p>
-      <ul class="dash-nav-list">
-        <li>
-          <button type="button" class="dash-nav-btn is-active" data-view="overview">
-            <span class="dash-nav-btn__left">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>
-              <span>Resumen</span>
-            </span>
-          </button>
-        </li>
-        <li>
-          <button type="button" class="dash-nav-btn" data-view="board">
-            <span class="dash-nav-btn__left">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M8 7v7"/><path d="M12 7v4"/><path d="M16 7v9"/></svg>
-              <span>Tablero Kanban</span>
-            </span>
-            <span id="sidebarTaskCount" class="dash-nav-badge">0</span>
-          </button>
-        </li>
-        <li>
-          <button type="button" class="dash-nav-btn" data-view="automations">
-            <span class="dash-nav-btn__left">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg>
-              <span>Automatizaciones</span>
-            </span>
-            <span id="sidebarAutoCount" class="dash-nav-badge">3</span>
-          </button>
-        </li>
-        <li>
-          <button type="button" class="dash-nav-btn" data-view="team">
-            <span class="dash-nav-btn__left">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-              <span>Equipo</span>
-            </span>
-          </button>
-        </li>
-      </ul>
-
-      <p class="dash-nav-label">Mis tableros</p>
-      <ul class="dash-nav-list" id="boardSwitcherList">
-        <li>
-          <button type="button" class="dash-nav-btn is-active" data-board="producto">
-            <span class="dash-nav-btn__left">
-              <span class="dash-board-dot dash-board-dot--blue" aria-hidden="true"></span>
-              <span>Producto Web</span>
-            </span>
-          </button>
-        </li>
-        <li>
-          <button type="button" class="dash-nav-btn" data-board="movil">
-            <span class="dash-nav-btn__left">
-              <span class="dash-board-dot dash-board-dot--orange" aria-hidden="true"></span>
-              <span>App Móvil</span>
-            </span>
-          </button>
-        </li>
-        <li>
-          <button type="button" class="dash-nav-btn" data-board="marketing">
-            <span class="dash-nav-btn__left">
-              <span class="dash-board-dot dash-board-dot--emerald" aria-hidden="true"></span>
-              <span>Marketing Q1</span>
-            </span>
-          </button>
-        </li>
-      </ul>
 
       <div class="dash-sidebar__foot">
         <div class="dash-user-card">
@@ -137,7 +168,7 @@
             <div class="dash-user-email">cristian@kubo.app</div>
           </div>
           <a href="login.html" class="dash-icon-btn" title="Cerrar sesión" aria-label="Cerrar sesión">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg>
+            <i class="bx bx-log-out"></i>
           </a>
         </div>
       </div>
@@ -149,38 +180,50 @@
       <header class="dash-topbar">
         <div class="d-flex align-items-center gap-2 min-w-0">
           <button type="button" id="dashSidebarToggle" class="dash-icon-btn d-lg-none" aria-label="Abrir menú lateral">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+            <i class="bx bx-menu"></i>
           </button>
           <div class="dash-breadcrumb text-truncate">
-            Espacio / <strong id="topbarBoardName">Producto Web</strong>
+            Proyectos / <strong id="topbarBoardName">Producto Web</strong>
           </div>
         </div>
 
         <div class="d-flex align-items-center gap-2">
+          <!-- Improved Search Bar -->
           <div class="dash-search">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-            <input type="search" id="taskSearchInput" placeholder="Buscar tarjetas..." aria-label="Buscar tarjetas" />
+            <i class="bx bx-search dash-search__icon" aria-hidden="true"></i>
+            <input type="search" id="taskSearchInput" placeholder="Buscar tarjetas o etiquetas..." aria-label="Buscar tarjetas" />
+            <span class="dash-search__kbd" aria-hidden="true">/</span>
           </div>
 
-          <button type="button" id="notifBtn" class="dash-icon-btn" title="Notificaciones" aria-label="Notificaciones">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
-            <span class="dash-notif-dot" aria-hidden="true"></span>
-          </button>
+          <!-- Floating Notifications Popover -->
+          <div class="dash-notif-wrap">
+            <button type="button" id="notifBtn" class="dash-icon-btn" title="Alertas" aria-label="Alertas" aria-expanded="false">
+              <i class="bx bx-bell"></i>
+              <span id="notifDot" class="dash-notif-dot" aria-hidden="true"></span>
+            </button>
+            <div id="notifPopover" class="dash-notif-popover" role="region" aria-label="Alertas recientes">
+              <div class="dash-notif-head">
+                <span class="dash-notif-title">Alertas recientes</span>
+                <button type="button" id="notifClearBtn" class="dash-notif-clear">Marcar leídas</button>
+              </div>
+              <ul id="notifList" class="dash-notif-list"></ul>
+            </div>
+          </div>
 
           <button
             type="button"
             class="btn btn-kubo-dark d-inline-flex align-items-center gap-1 text-nowrap"
             data-bs-toggle="modal"
             data-bs-target="#newTaskModal"
-            style="font-size: 0.8rem; padding: 0.44rem 0.8rem;"
+            style="font-size: 0.8rem; padding: 0.45rem 0.85rem;"
           >
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+            <i class="bx bx-plus"></i>
             <span class="d-none d-sm-inline">Nueva tarea</span>
           </button>
         </div>
       </header>
 
-      <!-- Scrollable Workspace Content -->
+      <!-- Workspace Content -->
       <main class="dash-content">
         <!-- Header Row -->
         <div class="d-flex flex-column flex-md-row align-items-md-end justify-content-between gap-2 mb-4">
@@ -194,12 +237,17 @@
               Organiza lanzamientos, arrastra tarjetas entre columnas y mantén al equipo alineado.
             </p>
           </div>
-          <div class="d-flex align-items-center gap-2">
-            <span class="dash-avatar dash-avatar--sm dash-avatar--blue" title="Sofía">SF</span>
-            <span class="dash-avatar dash-avatar--sm dash-avatar--orange" title="Mateo">MT</span>
-            <span class="dash-avatar dash-avatar--sm dash-avatar--emerald" title="Ana">AN</span>
-            <span class="dash-avatar dash-avatar--sm dash-avatar--purple" title="Lucas">LC</span>
-            <span class="small text-muted ms-1 font-monospace" style="font-size: 0.7rem;">4 en línea</span>
+          <div class="d-flex align-items-center gap-2 flex-wrap">
+            <button type="button" id="completeProjectBtn" class="btn btn-sm btn-outline-success d-inline-flex align-items-center gap-1" style="font-size: 0.76rem;">
+              <i class="bx bx-check-circle"></i>
+              <span>Marcar terminado</span>
+            </button>
+            <div class="d-flex align-items-center gap-1 ms-1">
+              <span class="dash-avatar dash-avatar--sm dash-avatar--blue" title="Sofía">SF</span>
+              <span class="dash-avatar dash-avatar--sm dash-avatar--orange" title="Mateo">MT</span>
+              <span class="dash-avatar dash-avatar--sm dash-avatar--emerald" title="Ana">AN</span>
+              <span class="dash-avatar dash-avatar--sm dash-avatar--purple" title="Lucas">LC</span>
+            </div>
           </div>
         </div>
 
@@ -210,7 +258,7 @@
               <div class="d-flex align-items-start justify-content-between gap-2">
                 <span class="kpi-label">Total tarjetas</span>
                 <span class="kpi-icon-wrap kpi-icon-wrap--indigo" aria-hidden="true">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M8 7v7"/><path d="M12 7v4"/><path d="M16 7v9"/></svg>
+                  <i class="bx bx-columns"></i>
                 </span>
               </div>
               <div class="kpi-value" id="kpiTotal">0</div>
@@ -223,7 +271,7 @@
               <div class="d-flex align-items-start justify-content-between gap-2">
                 <span class="kpi-label">En progreso</span>
                 <span class="kpi-icon-wrap kpi-icon-wrap--blue" aria-hidden="true">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                  <i class="bx bx-loader-circle"></i>
                 </span>
               </div>
               <div class="kpi-value" id="kpiProgress">0</div>
@@ -236,7 +284,7 @@
               <div class="d-flex align-items-start justify-content-between gap-2">
                 <span class="kpi-label">Completadas</span>
                 <span class="kpi-icon-wrap kpi-icon-wrap--emerald" aria-hidden="true">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                  <i class="bx bx-check-circle"></i>
                 </span>
               </div>
               <div class="kpi-value" id="kpiDonePct">0%</div>
@@ -251,7 +299,7 @@
               <div class="d-flex align-items-start justify-content-between gap-2">
                 <span class="kpi-label">Reglas activas</span>
                 <span class="kpi-icon-wrap kpi-icon-wrap--lime" aria-hidden="true">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg>
+                  <i class="bx bx-bolt-circle"></i>
                 </span>
               </div>
               <div class="kpi-value" id="kpiAutoCount">3</div>
@@ -260,7 +308,7 @@
           </div>
         </section>
 
-        <!-- ===== KANBAN SECTION ===== -->
+        <!-- ===== KANBAN SECTION (using Boxicons from index.html demo) ===== -->
         <section id="sectionBoard" class="mb-4" aria-label="Tablero Kanban">
           <div class="dash-toolbar">
             <div class="dash-pills" id="tagFilterPills" role="tablist" aria-label="Filtrar por etiqueta">
@@ -281,15 +329,14 @@
               <div class="dash-col dash-col--backlog" data-col="backlog">
                 <div class="dash-col__head">
                   <span class="dash-col__title">
-                    <span class="dash-col__dot dash-col__dot--indigo" aria-hidden="true"></span>
+                    <i class="bx bx-list-ul col-icon col-icon--indigo"></i>
                     Por hacer
                   </span>
                   <span class="col-count" data-count-for="backlog">0</span>
                 </div>
                 <div class="dash-col__list" data-list="backlog"></div>
                 <button type="button" class="dash-add-inline" data-quick-add="backlog">
-                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
-                  Añadir tarjeta
+                  <i class="bx bx-plus"></i> Añadir tarjeta
                 </button>
               </div>
 
@@ -297,15 +344,14 @@
               <div class="dash-col dash-col--progress" data-col="progress">
                 <div class="dash-col__head">
                   <span class="dash-col__title">
-                    <span class="dash-col__dot dash-col__dot--blue" aria-hidden="true"></span>
+                    <i class="bx bx-loader-circle col-icon col-icon--blue"></i>
                     En curso
                   </span>
                   <span class="col-count" data-count-for="progress">0</span>
                 </div>
                 <div class="dash-col__list" data-list="progress"></div>
                 <button type="button" class="dash-add-inline" data-quick-add="progress">
-                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
-                  Añadir tarjeta
+                  <i class="bx bx-plus"></i> Añadir tarjeta
                 </button>
               </div>
 
@@ -313,15 +359,14 @@
               <div class="dash-col dash-col--review" data-col="review">
                 <div class="dash-col__head">
                   <span class="dash-col__title">
-                    <span class="dash-col__dot dash-col__dot--orange" aria-hidden="true"></span>
+                    <i class="bx bx-show col-icon col-icon--orange"></i>
                     Revisión
                   </span>
                   <span class="col-count" data-count-for="review">0</span>
                 </div>
                 <div class="dash-col__list" data-list="review"></div>
                 <button type="button" class="dash-add-inline" data-quick-add="review">
-                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
-                  Añadir tarjeta
+                  <i class="bx bx-plus"></i> Añadir tarjeta
                 </button>
               </div>
 
@@ -329,22 +374,21 @@
               <div class="dash-col dash-col--done" data-col="done">
                 <div class="dash-col__head">
                   <span class="dash-col__title">
-                    <span class="dash-col__dot dash-col__dot--green" aria-hidden="true"></span>
+                    <i class="bx bx-check-circle col-icon col-icon--green"></i>
                     Completado
                   </span>
                   <span class="col-count" data-count-for="done">0</span>
                 </div>
                 <div class="dash-col__list" data-list="done"></div>
                 <button type="button" class="dash-add-inline" data-quick-add="done">
-                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
-                  Añadir tarjeta
+                  <i class="bx bx-plus"></i> Añadir tarjeta
                 </button>
               </div>
             </div>
           </div>
         </section>
 
-        <!-- ===== INSIGHTS & AUTOMATIONS ROW ===== -->
+        <!-- ===== INSIGHTS ROW ===== -->
         <section id="sectionInsights" class="row g-3 g-lg-4 mb-4">
           <!-- Weekly Chart -->
           <div class="col-12 col-xl-7">
@@ -401,6 +445,20 @@
           </div>
         </section>
 
+        <!-- ===== COMPLETED PROJECTS SECTION ===== -->
+        <section id="sectionCompleted" class="dash-panel mb-4 d-none">
+          <div class="d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-2 mb-3">
+            <div>
+              <h2 class="dash-panel__title">Proyectos terminados</h2>
+              <p class="dash-panel__sub">Historial de tableros entregados. Puedes restaurarlos cuando quieras.</p>
+            </div>
+            <button type="button" class="btn btn-sm btn-kubo-dark d-inline-flex align-items-center gap-1" data-bs-toggle="modal" data-bs-target="#newProjectModal">
+              <i class="bx bx-plus"></i> Nuevo proyecto
+            </button>
+          </div>
+          <div id="completedProjectsGrid" class="row g-3"></div>
+        </section>
+
         <!-- ===== AUTOMATIONS SECTION ===== -->
         <section id="sectionAutomations" class="dash-panel mb-4 d-none">
           <div class="d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-2 mb-3">
@@ -418,9 +476,11 @@
           <div class="d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-2 mb-3">
             <div>
               <h2 class="dash-panel__title">Equipo del espacio</h2>
-              <p class="dash-panel__sub">Miembros con acceso a los tableros de Kubo Studio</p>
+              <p class="dash-panel__sub">Miembros con acceso a los tableros activos</p>
             </div>
-            <a href="index.html#invitar" class="btn btn-sm btn-kubo-dark">Invitar miembro</a>
+            <button type="button" class="btn btn-sm btn-kubo-dark d-inline-flex align-items-center gap-1" id="goToInviteBtn">
+              <i class="bx bx-user-plus"></i> Invitar miembro
+            </button>
           </div>
           <div class="row g-3">
             <div class="col-12 col-md-6 col-xl-3">
@@ -469,29 +529,91 @@
             </div>
           </div>
         </section>
+
+        <!-- ===== INVITE SECTION ===== -->
+        <section id="sectionInvite" class="dash-panel mb-4 d-none">
+          <div class="mb-3">
+            <h2 class="dash-panel__title">Invitar al equipo</h2>
+            <p class="dash-panel__sub">Envía una invitación por correo o comparte el enlace directo de tu espacio.</p>
+          </div>
+          <div class="row g-3 align-items-start">
+            <div class="col-12 col-lg-7">
+              <form id="inviteMemberForm" class="d-flex flex-column gap-3">
+                <div class="row g-2">
+                  <div class="col-12 col-sm-7">
+                    <label for="inviteEmail" class="auth-label">Correo electrónico</label>
+                    <input type="email" id="inviteEmail" class="form-control auth-input" placeholder="companero@empresa.com" required />
+                  </div>
+                  <div class="col-12 col-sm-5">
+                    <label for="inviteRole" class="auth-label">Rol</label>
+                    <select id="inviteRole" class="form-select auth-input">
+                      <option value="Editor">Editor</option>
+                      <option value="Admin">Administrador</option>
+                      <option value="Lector">Solo lectura</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="d-flex flex-wrap gap-2">
+                  <button type="submit" class="btn btn-kubo-dark d-inline-flex align-items-center gap-2">
+                    <i class="bx bx-send"></i>
+                    <span>Enviar invitación</span>
+                  </button>
+                  <button type="button" id="copyInviteLinkBtn" class="btn btn-outline-secondary d-inline-flex align-items-center gap-2">
+                    <i class="bx bx-link"></i>
+                    <span>Copiar enlace</span>
+                  </button>
+                </div>
+                <div id="inviteFeedback" class="auth-feedback d-none" role="status"></div>
+              </form>
+            </div>
+          </div>
+        </section>
       </main>
     </div>
   </div>
 
-  <!-- ===== NEW TASK MODAL ===== -->
+  <!-- ===== IMPROVED NEW TASK MODAL ===== -->
   <div class="modal fade" id="newTaskModal" tabindex="-1" aria-labelledby="newTaskModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
       <div class="modal-content kubo-modal-content">
-        <div class="modal-header border-bottom">
-          <div>
-            <h2 class="modal-title fs-6 fw-semibold" id="newTaskModalLabel">Nueva tarjeta</h2>
-            <p class="small text-muted mb-0">Agrega una tarea al tablero activo</p>
+        <div class="modal-header kubo-modal-head">
+          <div class="d-flex align-items-center gap-2">
+            <span class="kpi-icon-wrap kpi-icon-wrap--blue"><i class="bx bx-task"></i></span>
+            <div>
+              <h2 class="modal-title fs-6 fw-semibold mb-0" id="newTaskModalLabel">Nueva tarjeta</h2>
+              <p class="small text-muted mb-0">Se añade al instante al tablero activo</p>
+            </div>
           </div>
           <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
         </div>
         <form id="newTaskForm">
-          <div class="modal-body d-flex flex-column gap-3">
+          <div class="modal-body kubo-modal-body d-flex flex-column gap-3">
             <div>
-              <label for="modalTaskTitle" class="auth-label">Título de la tarea</label>
-              <input type="text" id="modalTaskTitle" class="form-control auth-input" placeholder="Ej. Revisar flujo de registro en móvil" maxlength="64" required />
+              <label for="modalTaskTitle" class="auth-label">¿Qué hay que hacer?</label>
+              <input
+                type="text"
+                id="modalTaskTitle"
+                class="form-control auth-input"
+                placeholder="Ej. Diseñar vista de notificaciones móviles"
+                maxlength="64"
+                required
+              />
             </div>
+
+            <div>
+              <label class="auth-label d-block">Etiqueta rápida</label>
+              <div class="modal-tag-grid" id="modalTagChips">
+                <button type="button" class="modal-tag-chip is-selected" data-modal-tag="Producto">Producto</button>
+                <button type="button" class="modal-tag-chip" data-modal-tag="UI/UX">UI/UX</button>
+                <button type="button" class="modal-tag-chip" data-modal-tag="Backend">Backend</button>
+                <button type="button" class="modal-tag-chip" data-modal-tag="Urgente">Urgente</button>
+                <button type="button" class="modal-tag-chip" data-modal-tag="Listo">Listo</button>
+              </div>
+              <input type="hidden" id="modalTaskTag" value="Producto" />
+            </div>
+
             <div class="row g-2">
-              <div class="col-6">
+              <div class="col-12 col-sm-4">
                 <label for="modalTaskCol" class="auth-label">Columna</label>
                 <select id="modalTaskCol" class="form-select auth-input">
                   <option value="backlog">Por hacer</option>
@@ -500,19 +622,7 @@
                   <option value="done">Completado</option>
                 </select>
               </div>
-              <div class="col-6">
-                <label for="modalTaskTag" class="auth-label">Etiqueta</label>
-                <select id="modalTaskTag" class="form-select auth-input">
-                  <option value="Producto">Producto</option>
-                  <option value="UI/UX">UI/UX</option>
-                  <option value="Backend">Backend</option>
-                  <option value="Urgente">Urgente</option>
-                  <option value="Listo">Listo</option>
-                </select>
-              </div>
-            </div>
-            <div class="row g-2">
-              <div class="col-6">
+              <div class="col-6 col-sm-4">
                 <label for="modalTaskAssignee" class="auth-label">Responsable</label>
                 <select id="modalTaskAssignee" class="form-select auth-input">
                   <option value="CX">Cristian</option>
@@ -522,15 +632,62 @@
                   <option value="LC">Lucas</option>
                 </select>
               </div>
-              <div class="col-6">
-                <label for="modalTaskDue" class="auth-label">Fecha límite</label>
-                <input type="text" id="modalTaskDue" class="form-control auth-input" placeholder="Ej. 14 Ene" maxlength="16" value="14 Ene" />
+              <div class="col-6 col-sm-4">
+                <label for="modalTaskDue" class="auth-label">Fecha</label>
+                <input type="text" id="modalTaskDue" class="form-control auth-input" placeholder="14 Ene" maxlength="16" value="14 Ene" />
               </div>
             </div>
           </div>
-          <div class="modal-footer border-top">
+          <div class="modal-footer kubo-modal-foot">
             <button type="button" class="btn btn-sm btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
-            <button type="submit" class="btn btn-sm btn-kubo-dark">Crear tarjeta</button>
+            <button type="submit" class="btn btn-sm btn-kubo-dark d-inline-flex align-items-center gap-1 px-3">
+              <i class="bx bx-plus"></i> Crear tarjeta
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== NEW PROJECT MODAL ===== -->
+  <div class="modal fade" id="newProjectModal" tabindex="-1" aria-labelledby="newProjectModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content kubo-modal-content">
+        <div class="modal-header kubo-modal-head">
+          <div class="d-flex align-items-center gap-2">
+            <span class="kpi-icon-wrap kpi-icon-wrap--indigo"><i class="bx bx-folder-plus"></i></span>
+            <div>
+              <h2 class="modal-title fs-6 fw-semibold mb-0" id="newProjectModalLabel">Crear nuevo proyecto</h2>
+              <p class="small text-muted mb-0">Añade un nuevo tablero a tu barra lateral</p>
+            </div>
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <form id="newProjectForm">
+          <div class="modal-body kubo-modal-body d-flex flex-column gap-3">
+            <div>
+              <label for="newProjName" class="auth-label">Nombre del proyecto</label>
+              <input type="text" id="newProjName" class="form-control auth-input" placeholder="Ej. Lanzamiento v2.0" maxlength="36" required />
+            </div>
+            <div>
+              <label for="newProjDesc" class="auth-label">Descripción breve</label>
+              <input type="text" id="newProjDesc" class="form-control auth-input" placeholder="Ej. Tareas clave para el lanzamiento público." maxlength="90" />
+            </div>
+            <div>
+              <label for="newProjColor" class="auth-label">Color identificador</label>
+              <select id="newProjColor" class="form-select auth-input">
+                <option value="blue">Azul Kubo</option>
+                <option value="orange">Coral</option>
+                <option value="emerald">Esmeralda</option>
+                <option value="purple">Índigo</option>
+              </select>
+            </div>
+          </div>
+          <div class="modal-footer kubo-modal-foot">
+            <button type="button" class="btn btn-sm btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
+            <button type="submit" class="btn btn-sm btn-kubo-dark d-inline-flex align-items-center gap-1 px-3">
+              <i class="bx bx-plus-circle"></i> Crear proyecto
+            </button>
           </div>
         </form>
       </div>
@@ -544,6 +701,6 @@
     crossorigin="anonymous"
   ></script>
   <!-- Dashboard Logic -->
-  <script src="assets/js/dashboard.js?v=1"></script>
+  <script src="assets/js/dashboard.js?v=2"></script>
 </body>
 </html>
