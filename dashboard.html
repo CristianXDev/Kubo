@@ -157,14 +157,6 @@
                   </span>
                 </button>
               </li>
-              <li>
-                <button type="button" class="dash-nav-btn" data-view="profile">
-                  <span class="dash-nav-btn__left">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 1 0-16 0"/></svg>
-                    <span>Perfil</span>
-                  </span>
-                </button>
-              </li>
             </ul>
           </div>
         </div>
@@ -222,6 +214,10 @@
             </div>
           </div>
 
+          <button type="button" class="dash-icon-btn" data-view="profile" title="Perfil" aria-label="Perfil">
+            <i class="bx bx-user"></i>
+          </button>
+
           <button
             type="button"
             class="btn btn-kubo-dark d-inline-flex align-items-center gap-1 text-nowrap"
@@ -250,6 +246,10 @@
             </p>
           </div>
           <div class="d-flex align-items-center gap-2 flex-wrap">
+            <button type="button" id="shareProjectBtn" class="btn btn-sm btn-outline-secondary d-inline-flex align-items-center gap-1" style="font-size: 0.76rem;" title="Compartir proyecto" aria-label="Compartir proyecto">
+              <i class="bx bx-share-alt"></i>
+              <span>Compartir</span>
+            </button>
             <button type="button" id="completeProjectBtn" class="btn btn-sm btn-outline-success d-inline-flex align-items-center gap-1" style="font-size: 0.76rem;">
               <i class="bx bx-check-circle"></i>
               <span>Marcar terminado</span>

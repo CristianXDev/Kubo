@@ -699,6 +699,7 @@
     const secInvite = document.getElementById("sectionInvite");
     const secProfile = document.getElementById("sectionProfile");
     const completeBtn = document.getElementById("completeProjectBtn");
+    const shareBtn = document.getElementById("shareProjectBtn");
 
     document.querySelectorAll("[data-view]").forEach((btn) => {
       btn.classList.toggle("is-active", btn.dataset.view === view);
@@ -714,6 +715,7 @@
     if (secInvite) secInvite.classList.toggle("d-none", view !== "invite");
     if (secProfile) secProfile.classList.toggle("d-none", view !== "profile");
     if (completeBtn) completeBtn.classList.toggle("d-none", !isProjectView);
+    if (shareBtn) shareBtn.classList.toggle("d-none", !isProjectView);
 
     saveState();
     setSidebarOpen(false);
@@ -726,6 +728,25 @@
   const goToInviteBtn = document.getElementById("goToInviteBtn");
   if (goToInviteBtn) {
     goToInviteBtn.addEventListener("click", () => applyView("invite"));
+  }
+
+  // ---------- Share Project ----------
+  const shareProjectBtn = document.getElementById("shareProjectBtn");
+  if (shareProjectBtn) {
+    shareProjectBtn.addEventListener("click", () => {
+      const url = `${window.location.origin}${window.location.pathname}?board=${encodeURIComponent(state.activeBoard || "")}`;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).catch(() => {});
+      }
+      const label = shareProjectBtn.querySelector("span");
+      if (label) {
+        const prev = label.textContent;
+        label.textContent = "Copiado";
+        setTimeout(() => {
+          label.textContent = prev;
+        }, 1600);
+      }
+    });
   }
 
   // ---------- Mark Project as Completed ----------
