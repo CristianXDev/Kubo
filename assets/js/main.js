@@ -14,7 +14,7 @@
   const mobileMenuBtn = document.getElementById("mobileMenuBtn");
   const mobileNavFloat = document.getElementById("mobileNavFloat");
   const mobileNavEsc = document.getElementById("mobileNavEsc");
-  const mobileNavLinks = document.querySelectorAll(".mobile-nav-item");
+  const mobileNavLinks = document.querySelectorAll(".mobile-nav-item, .mobile-nav-cta");
 
   const setMobileMenuOpen = (open) => {
     if (!mobileMenuBtn || !mobileNavFloat) return;
