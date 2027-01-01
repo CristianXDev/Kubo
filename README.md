@@ -2,6 +2,9 @@
 
 Landing page responsive para **Kubo**, una plataforma de gestión de proyectos y tableros Kanban tipo Trello.
 
+<img width="1349" height="767" alt="Screenshot_1" src="https://github.com/user-attachments/assets/118a49ef-da2b-42b7-83ad-e6b7c0b203a3" />
+
+
 ## Características
 
 - **Hero estilo lienzo de diseño:** Fondo de cuadrícula de puntos, tarjetas flotantes con efecto de profundidad y parallax suave, y selector de variantes interactivo en el titular.
