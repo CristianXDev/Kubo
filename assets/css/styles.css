@@ -158,6 +158,13 @@ body.dot-canvas {
 .ham-bar--2 { width: 17px; }
 .ham-bar--3 { width: 10px; }
 
+@media (min-width: 992px) {
+  .hamburger-btn,
+  .mobile-nav-float {
+    display: none !important;
+  }
+}
+
 .hamburger-btn.is-open .ham-bar--1 {
   width: 22px;
   transform: translateY(7.5px) rotate(45deg);
