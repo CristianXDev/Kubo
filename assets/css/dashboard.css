@@ -333,7 +333,12 @@ body::-webkit-scrollbar,
   cursor: pointer;
   position: relative;
   flex-shrink: 0;
-  transition: background-color 0.15s ease, border-color 0.15s ease;
+  transition:
+    background-color 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.28s ease,
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.28s ease;
 }
 
 .dash-icon-btn i {
@@ -342,7 +347,9 @@ body::-webkit-scrollbar,
 
 .dash-icon-btn:hover {
   background: var(--bg-light);
-  border-color: rgba(15, 17, 22, 0.24);
+  border-color: rgba(15, 17, 22, 0.2);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px rgba(15, 17, 22, 0.05);
 }
 
 .dash-notif-dot {
@@ -1130,5 +1137,14 @@ body::-webkit-scrollbar,
 
   .dash-search {
     display: none;
+  }
+
+  .dash-notif-popover {
+    position: fixed;
+    top: 62px;
+    left: 12px;
+    right: 12px;
+    width: auto;
+    max-width: none;
   }
 }
