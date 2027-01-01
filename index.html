@@ -8,6 +8,11 @@
     name="description"
     content="Kubo es la plataforma tipo Trello diseñada para equipos que quieren organizar tareas, automatizar flujos y entregar proyectos a tiempo."
   />
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='3' width='11' height='11' rx='3' fill='%230f1116'/%3E%3Crect x='18' y='3' width='11' height='11' rx='3' fill='%233b5bff'/%3E%3Crect x='3' y='18' width='11' height='11' rx='3' fill='%23e2ff4f' stroke='%230f1116' stroke-width='1.5'/%3E%3Crect x='18' y='18' width='11' height='11' rx='3' fill='%230f1116'/%3E%3C/svg%3E"
+  />
 
   <!-- Google Fonts: Inter & JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -209,7 +214,7 @@
       </div>
 
       <!-- Bottom scroll indicator -->
-      <a href="#tablero" class="scroll-hint text-decoration-none position-relative z-2">
+      <a href="#tablero" class="scroll-hint text-decoration-none z-2">
         Desliza para explorar
       </a>
     </section>
@@ -508,9 +513,9 @@
 
             <div id="accessList" class="d-flex flex-column gap-3 mb-4">
               <div class="access-row d-flex align-items-center justify-content-between gap-2">
-                <div class="d-flex align-items-center gap-3 min-w-0">
+                <div class="d-flex align-items-center gap-3 flex-grow-1 min-w-0 overflow-hidden">
                   <span class="avatar-circle avatar-circle--orange">T</span>
-                  <div class="min-w-0">
+                  <div class="min-w-0 overflow-hidden">
                     <div class="access-name">Tú</div>
                     <div class="access-email text-truncate">tu@empresa.com</div>
                   </div>
@@ -519,11 +524,11 @@
               </div>
 
               <div class="access-row d-flex align-items-center justify-content-between gap-2">
-                <div class="d-flex align-items-center gap-3 min-w-0">
+                <div class="d-flex align-items-center gap-3 flex-grow-1 min-w-0 overflow-hidden">
                   <span class="avatar-circle avatar-circle--dark">K</span>
-                  <div class="min-w-0">
+                  <div class="min-w-0 overflow-hidden">
                     <div class="access-name">Equipo Kubo</div>
-                    <div class="access-email text-truncate">Soporte y onboarding · responde el mismo día</div>
+                    <div class="access-email text-truncate">Soporte y onboarding · mismo día</div>
                   </div>
                 </div>
                 <span class="access-status flex-shrink-0">invitación pendiente</span>

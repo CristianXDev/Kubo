@@ -229,14 +229,14 @@
       row.className = "access-row d-flex align-items-center justify-content-between gap-2";
 
       const left = document.createElement("div");
-      left.className = "d-flex align-items-center gap-3 min-w-0";
+      left.className = "d-flex align-items-center gap-3 flex-grow-1 min-w-0 overflow-hidden";
 
       const avatar = document.createElement("span");
       avatar.className = "avatar-circle avatar-circle--blue";
       avatar.textContent = initial;
 
       const info = document.createElement("div");
-      info.className = "min-w-0";
+      info.className = "min-w-0 overflow-hidden";
 
       const nameEl = document.createElement("div");
       nameEl.className = "access-name";

@@ -265,7 +265,16 @@ body.dot-canvas {
 
 /* Primary & secondary buttons */
 .btn-kubo-dark {
-  background: var(--ink);
+  --bs-btn-color: #ffffff;
+  --bs-btn-bg: var(--ink);
+  --bs-btn-border-color: var(--ink);
+  --bs-btn-hover-color: #ffffff;
+  --bs-btn-hover-bg: #232733;
+  --bs-btn-hover-border-color: #232733;
+  --bs-btn-active-color: #ffffff;
+  --bs-btn-active-bg: #1d202a;
+  --bs-btn-active-border-color: #1d202a;
+  background-color: var(--ink);
   color: #ffffff;
   font-size: 0.88rem;
   font-weight: 500;
@@ -275,15 +284,27 @@ body.dot-canvas {
   transition: transform 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
 }
 
-.btn-kubo-dark:hover {
-  background: #232733;
+.btn-kubo-dark:hover,
+.btn-kubo-dark:focus-visible,
+.btn-kubo-dark:active {
+  background-color: #232733;
+  border-color: #232733;
   color: #ffffff;
   transform: translateY(-1px);
   box-shadow: 0 10px 24px rgba(15, 17, 22, 0.16);
 }
 
 .btn-kubo-light {
-  background: #ffffff;
+  --bs-btn-color: var(--ink);
+  --bs-btn-bg: #ffffff;
+  --bs-btn-border-color: rgba(15, 17, 22, 0.13);
+  --bs-btn-hover-color: var(--ink);
+  --bs-btn-hover-bg: #ffffff;
+  --bs-btn-hover-border-color: rgba(15, 17, 22, 0.3);
+  --bs-btn-active-color: var(--ink);
+  --bs-btn-active-bg: #f3f3ef;
+  --bs-btn-active-border-color: rgba(15, 17, 22, 0.3);
+  background-color: #ffffff;
   color: var(--ink);
   font-size: 0.88rem;
   font-weight: 500;
@@ -293,7 +314,10 @@ body.dot-canvas {
   transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
 }
 
-.btn-kubo-light:hover {
+.btn-kubo-light:hover,
+.btn-kubo-light:focus-visible,
+.btn-kubo-light:active {
+  background-color: #ffffff;
   color: var(--ink);
   border-color: rgba(15, 17, 22, 0.3);
   transform: translateY(-1px);
@@ -301,19 +325,31 @@ body.dot-canvas {
 }
 
 .btn-lime {
-  background: var(--lime);
+  --bs-btn-color: var(--lime-ink);
+  --bs-btn-bg: var(--lime);
+  --bs-btn-border-color: transparent;
+  --bs-btn-hover-color: var(--lime-ink);
+  --bs-btn-hover-bg: #d7f53c;
+  --bs-btn-hover-border-color: transparent;
+  --bs-btn-active-color: var(--lime-ink);
+  --bs-btn-active-bg: #cde932;
+  --bs-btn-active-border-color: transparent;
+  --bs-btn-focus-shadow-rgb: 226, 255, 79;
+  background-color: var(--lime);
   color: var(--lime-ink);
   font-size: 0.86rem;
   font-weight: 600;
   padding: 0.68rem 1.25rem;
   border-radius: 8px;
   border: none;
-  transition: transform 0.15s ease, filter 0.15s ease, box-shadow 0.15s ease;
+  transition: transform 0.15s ease, filter 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
 }
 
-.btn-lime:hover {
+.btn-lime:hover,
+.btn-lime:focus-visible,
+.btn-lime:active {
+  background-color: #d7f53c;
   color: var(--lime-ink);
-  filter: brightness(0.96);
   transform: translateY(-1px);
   box-shadow: 0 8px 22px rgba(226, 255, 79, 0.28);
 }
@@ -1084,8 +1120,8 @@ body.dot-canvas {
   }
 
   .cursor-tag--orange {
-    top: -18px;
-    left: -12px;
+    top: -22px;
+    left: 6px;
   }
 
   .cursor-tag--blue {
@@ -1111,6 +1147,19 @@ body.dot-canvas {
   .process-shell {
     border-radius: 18px;
     padding: 1.75rem 1.2rem 2.4rem;
+  }
+
+  .share-modal {
+    padding: 1.15rem;
+    overflow: hidden;
+  }
+
+  .access-row {
+    flex-wrap: wrap;
+  }
+
+  .access-status {
+    margin-left: calc(34px + 1rem);
   }
 
   .giant-wordmark {
