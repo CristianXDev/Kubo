@@ -280,7 +280,7 @@
       btn.querySelector(".text-truncate").textContent = b.name;
       btn.addEventListener("click", () => {
         state.activeBoard = b.id;
-        if (["automations", "team", "completed", "invite"].includes(state.activeView)) {
+        if (["automations", "team", "completed", "invite", "profile"].includes(state.activeView)) {
           applyView("overview");
         }
         saveState();
@@ -670,9 +670,11 @@
       input.checked = rule.enabled;
       input.addEventListener("change", () => {
         rule.enabled = input.checked;
+        row.classList.toggle("is-active", rule.enabled);
         logActivity("BOT", `${rule.enabled ? "activó" : "pausó"} "${rule.title}"`);
         saveState();
-        renderAll();
+        renderHeaderAndKPIs();
+        renderActivity();
       });
       const track = document.createElement("span");
       track.className = "kubo-switch__track";
@@ -695,6 +697,7 @@
     const secAuto = document.getElementById("sectionAutomations");
     const secTeam = document.getElementById("sectionTeam");
     const secInvite = document.getElementById("sectionInvite");
+    const secProfile = document.getElementById("sectionProfile");
     const completeBtn = document.getElementById("completeProjectBtn");
 
     document.querySelectorAll("[data-view]").forEach((btn) => {
@@ -709,6 +712,7 @@
     if (secAuto) secAuto.classList.toggle("d-none", view !== "automations");
     if (secTeam) secTeam.classList.toggle("d-none", view !== "team");
     if (secInvite) secInvite.classList.toggle("d-none", view !== "invite");
+    if (secProfile) secProfile.classList.toggle("d-none", view !== "profile");
     if (completeBtn) completeBtn.classList.toggle("d-none", !isProjectView);
 
     saveState();
@@ -900,6 +904,66 @@
     });
   }
 
+  // ---------- Profile Configuration ----------
+  const defaultProfile = {
+    name: "Cristian",
+    initials: "CX",
+    email: "cristian@kubo.app",
+    role: "Admin · Product Owner",
+    bio: ""
+  };
+
+  const renderProfile = () => {
+    const profile = state.profile || defaultProfile;
+    const sidebarAvatar = document.getElementById("sidebarUserAvatar");
+    const sidebarName = document.getElementById("sidebarUserName");
+    const sidebarEmail = document.getElementById("sidebarUserEmail");
+    const previewAvatar = document.getElementById("profileAvatarPreview");
+    const previewName = document.getElementById("profilePreviewName");
+    const previewRole = document.getElementById("profilePreviewRole");
+
+    if (sidebarAvatar) sidebarAvatar.textContent = profile.initials || "CX";
+    if (sidebarName) sidebarName.textContent = profile.name || "Cristian";
+    if (sidebarEmail) sidebarEmail.textContent = profile.email || "cristian@kubo.app";
+    if (previewAvatar) previewAvatar.textContent = profile.initials || "CX";
+    if (previewName) previewName.textContent = profile.name || "Cristian";
+    if (previewRole) previewRole.textContent = profile.role || "Miembro";
+
+    const nameInput = document.getElementById("profileName");
+    const initialsInput = document.getElementById("profileInitials");
+    const emailInput = document.getElementById("profileEmail");
+    const roleInput = document.getElementById("profileRole");
+    const bioInput = document.getElementById("profileBio");
+
+    if (nameInput && document.activeElement !== nameInput) nameInput.value = profile.name || "";
+    if (initialsInput && document.activeElement !== initialsInput) initialsInput.value = profile.initials || "";
+    if (emailInput && document.activeElement !== emailInput) emailInput.value = profile.email || "";
+    if (roleInput && document.activeElement !== roleInput) roleInput.value = profile.role || "";
+    if (bioInput && document.activeElement !== bioInput) bioInput.value = profile.bio || "";
+  };
+
+  const profileForm = document.getElementById("profileForm");
+  if (profileForm) {
+    profileForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("profileName")?.value.trim() || "Cristian";
+      const initials = (document.getElementById("profileInitials")?.value.trim() || name.slice(0, 2)).toUpperCase().slice(0, 2);
+      const email = document.getElementById("profileEmail")?.value.trim() || "cristian@kubo.app";
+      const role = document.getElementById("profileRole")?.value.trim() || "Admin · Product Owner";
+      const bio = document.getElementById("profileBio")?.value.trim() || "";
+
+      state.profile = { name, initials, email, role, bio };
+      saveState();
+      renderProfile();
+
+      const feedback = document.getElementById("profileFeedback");
+      if (feedback) {
+        feedback.textContent = "Perfil actualizado correctamente.";
+        feedback.className = "auth-feedback auth-feedback--success";
+      }
+    });
+  }
+
   // ---------- Reset Demo ----------
   const resetBtn = document.getElementById("resetBoardBtn");
   if (resetBtn) {
@@ -919,6 +983,7 @@
     renderActivity();
     renderCompletedProjects();
     renderAutomations();
+    renderProfile();
   };
 
   applyView(state.activeView || "overview");

@@ -998,7 +998,7 @@ body::-webkit-scrollbar,
   border-radius: 999px;
   background: rgba(15, 17, 22, 0.18);
   cursor: pointer;
-  transition: background-color 0.2s ease;
+  transition: background-color 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
 }
 
 .kubo-switch__track::before {
@@ -1011,15 +1011,28 @@ body::-webkit-scrollbar,
   border-radius: 50%;
   background: #ffffff;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
-  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), width 0.18s ease;
+}
+
+.kubo-switch:active .kubo-switch__track::before {
+  width: 19px;
 }
 
 .kubo-switch input:checked + .kubo-switch__track {
-  background: var(--emerald);
+  background: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
 }
 
 .kubo-switch input:checked + .kubo-switch__track::before {
   transform: translateX(18px);
+}
+
+.kubo-switch:active input:checked + .kubo-switch__track::before {
+  transform: translateX(15px);
+}
+
+.kubo-switch input:focus-visible + .kubo-switch__track {
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.28);
 }
 
 /* ---------- Modal (always above navbar & sidebar!) ---------- */
