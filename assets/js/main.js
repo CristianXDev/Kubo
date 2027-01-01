@@ -73,9 +73,9 @@
   const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   const startAutoRotate = () => {
-    if (prefersReduced || !variantText) return;
+    if (!variantText) return;
     stopAutoRotate();
-    autoRotateTimer = window.setInterval(cycleVariant, 3200);
+    autoRotateTimer = window.setInterval(cycleVariant, 2800);
   };
 
   const stopAutoRotate = () => {
