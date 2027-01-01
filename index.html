@@ -8,10 +8,11 @@
     name="description"
     content="Kubo es la plataforma tipo Trello diseñada para equipos que quieren organizar tareas, automatizar flujos y entregar proyectos a tiempo."
   />
+  <!-- Tesseract Inline SVG Favicon -->
   <link
     rel="icon"
     type="image/svg+xml"
-    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='3' width='11' height='11' rx='3' fill='%230f1116'/%3E%3Crect x='18' y='3' width='11' height='11' rx='3' fill='%233b5bff'/%3E%3Crect x='3' y='18' width='11' height='11' rx='3' fill='%23e2ff4f' stroke='%230f1116' stroke-width='1.5'/%3E%3Crect x='18' y='18' width='11' height='11' rx='3' fill='%230f1116'/%3E%3C/svg%3E"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'%3E%3Crect x='3' y='3' width='26' height='26' rx='3' stroke='%230f1116' stroke-width='2.2'/%3E%3Crect x='9.5' y='9.5' width='13' height='13' rx='1.5' stroke='%233b5bff' stroke-width='2.2'/%3E%3Cpath d='M3.5 3.5L9.5 9.5M28.5 3.5L22.5 9.5M3.5 28.5L9.5 22.5M28.5 28.5L22.5 22.5' stroke='%230f1116' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E"
   />
 
   <!-- Google Fonts: Inter & JetBrains Mono -->
@@ -21,6 +22,9 @@
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
     rel="stylesheet"
   />
+
+  <!-- Boxicons -->
+  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet" />
 
   <!-- Bootstrap 5.3.3 CSS -->
   <link
@@ -36,109 +40,175 @@
 <body class="dot-canvas">
   <!-- ===== TOP NAVIGATION ===== -->
   <header class="kubo-header fixed-top">
-    <nav class="container-fluid px-3 px-md-5 py-3 d-flex align-items-center justify-content-between" aria-label="Navegación principal">
+    <nav class="container-fluid px-3 px-lg-5 py-3 d-flex align-items-center justify-content-between" aria-label="Navegación principal">
+      <!-- Mobile Hamburger (Asymmetric 3 bars -> animated X) -->
+      <button
+        type="button"
+        id="mobileMenuBtn"
+        class="hamburger-btn d-lg-none"
+        aria-label="Abrir menú de navegación"
+        aria-expanded="false"
+        aria-controls="mobileNavFloat"
+      >
+        <span class="ham-bar ham-bar--1"></span>
+        <span class="ham-bar ham-bar--2"></span>
+        <span class="ham-bar ham-bar--3"></span>
+      </button>
+
+      <!-- Tesseract Logo + Wordmark -->
       <a href="#inicio" class="kubo-brand text-decoration-none d-inline-flex align-items-center gap-2">
-        <span class="kubo-logo-mark" aria-hidden="true">
-          <span></span><span></span><span></span><span></span>
-        </span>
+        <svg class="tesseract-logo" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect class="t-outer" x="3.5" y="3.5" width="25" height="25" rx="3" stroke-width="2" />
+          <rect class="t-inner" x="10" y="10" width="12" height="12" rx="1.5" stroke-width="2" />
+          <path class="t-link" d="M4 4L10 10M28 4L22 10M4 28L10 22M28 28L22 22" stroke-width="1.75" stroke-linecap="round" />
+        </svg>
         <span class="fw-semibold">Kubo</span>
       </a>
 
-      <div class="d-flex align-items-center gap-3 gap-md-4">
-        <a href="#tablero" class="kubo-nav-link d-none d-lg-inline-block">Tablero</a>
-        <a href="#proceso" class="kubo-nav-link d-none d-lg-inline-block">Proceso</a>
-        <a href="#funciones" class="kubo-nav-link d-none d-lg-inline-block">Funciones</a>
+      <!-- Desktop Navigation Links -->
+      <div class="d-none d-lg-flex align-items-center gap-1 desktop-nav-pills">
+        <a href="#inicio" class="kubo-nav-link"><i class="bx bx-home-alt"></i> Inicio</a>
+        <a href="#tablero" class="kubo-nav-link"><i class="bx bx-columns"></i> Tablero</a>
+        <a href="#proceso" class="kubo-nav-link"><i class="bx bx-git-branch"></i> Proceso</a>
+        <a href="#funciones" class="kubo-nav-link"><i class="bx bx-grid-alt"></i> Capacidades</a>
+        <a href="#invitar" class="kubo-nav-link"><i class="bx bx-envelope"></i> Invitar</a>
+      </div>
 
-        <a href="#invitar" class="status-pill text-decoration-none d-inline-flex align-items-center gap-2">
-          <span class="status-dot" aria-hidden="true"></span>
-          <span>Beta abierta — Gratis</span>
-        </a>
-
-        <span class="kubo-meta d-none d-md-inline">Tableros Kanban · Tiempo real</span>
+      <!-- Right Side: Theme Switch Toggle -->
+      <div class="d-flex align-items-center gap-3">
+        <button
+          type="button"
+          id="themeToggle"
+          class="theme-switch"
+          role="switch"
+          aria-checked="false"
+          aria-label="Cambiar entre modo claro y oscuro"
+          title="Cambiar tema"
+        >
+          <span class="theme-switch__thumb"></span>
+        </button>
       </div>
     </nav>
   </header>
 
-  <main>
-    <!-- ===== HERO CANVAS SECTION (Ref 1) ===== -->
-    <section id="inicio" class="hero-canvas position-relative overflow-hidden d-flex flex-column justify-content-center align-items-center">
-      <!-- Floating Canvas Preview Cards -->
-      <div class="floating-layer" aria-hidden="true">
-        <!-- Top subtle blurred card -->
-        <figure class="float-card float-card--top-center is-blurred" data-depth="0.025">
-          <figcaption class="float-card__meta">
-            <span>00 Radar</span>
-            <span>Métricas</span>
-          </figcaption>
-          <div class="float-card__frame">
-            <img src="assets/img/card-desktop.jpg" alt="" loading="eager" />
-          </div>
-        </figure>
+  <!-- ===== FLOATING MOBILE NAVIGATION WINDOW (Scrolls freely over content) ===== -->
+  <aside
+    id="mobileNavFloat"
+    class="mobile-nav-float d-lg-none"
+    aria-label="Menú móvil de navegación"
+    aria-hidden="true"
+  >
+    <div class="mobile-nav-card">
+      <div class="mobile-nav-card__head d-flex align-items-center justify-content-between mb-3">
+        <span class="mobile-nav-eyebrow">NAVEGACIÓN</span>
+        <button type="button" id="mobileNavEsc" class="mobile-nav-esc" aria-label="Cerrar menú">
+          ESC
+        </button>
+      </div>
 
-        <!-- 01 Mobile (Sharp) -->
+      <ul class="mobile-nav-list list-unstyled mb-0">
+        <li>
+          <a href="#inicio" class="mobile-nav-item">
+            <span class="d-inline-flex align-items-center gap-3">
+              <i class="bx bx-home-alt"></i>
+              <span>Inicio</span>
+            </span>
+            <span class="mobile-nav-num">01</span>
+          </a>
+        </li>
+        <li>
+          <a href="#tablero" class="mobile-nav-item">
+            <span class="d-inline-flex align-items-center gap-3">
+              <i class="bx bx-columns"></i>
+              <span>Tablero</span>
+            </span>
+            <span class="mobile-nav-num">02</span>
+          </a>
+        </li>
+        <li>
+          <a href="#proceso" class="mobile-nav-item">
+            <span class="d-inline-flex align-items-center gap-3">
+              <i class="bx bx-git-branch"></i>
+              <span>Proceso</span>
+            </span>
+            <span class="mobile-nav-num">03</span>
+          </a>
+        </li>
+        <li>
+          <a href="#funciones" class="mobile-nav-item">
+            <span class="d-inline-flex align-items-center gap-3">
+              <i class="bx bx-grid-alt"></i>
+              <span>Capacidades</span>
+            </span>
+            <span class="mobile-nav-num">04</span>
+          </a>
+        </li>
+        <li>
+          <a href="#invitar" class="mobile-nav-item">
+            <span class="d-inline-flex align-items-center gap-3">
+              <i class="bx bx-envelope"></i>
+              <span>Invitar</span>
+            </span>
+            <span class="mobile-nav-num">05</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </aside>
+
+  <main>
+    <!-- ===== HERO CANVAS SECTION ===== -->
+    <section id="inicio" class="hero-canvas position-relative overflow-hidden d-flex flex-column justify-content-center align-items-center">
+      <!-- Floating Modern Image Cards with Pinned Tags & Motion -->
+      <div class="floating-layer" aria-hidden="true">
+        <!-- 01 Mobile -->
         <figure class="float-card float-card--01" data-depth="0.04">
-          <figcaption class="float-card__meta">
-            <span>01 Tableros</span>
-            <span>Mobile</span>
-          </figcaption>
           <div class="float-card__frame">
             <img src="assets/img/card-mobile.jpg" alt="Vista móvil de tableros Kanban en Kubo" loading="eager" />
           </div>
+          <span class="float-tag float-tag--blue float-tag--br">
+            <i class="bx bx-mobile-alt"></i> Sync en vivo
+          </span>
         </figure>
 
-        <!-- 02 Desktop (Sharp) -->
+        <!-- 02 Desktop -->
         <figure class="float-card float-card--02" data-depth="0.035">
-          <figcaption class="float-card__meta">
-            <span>02 Sprints</span>
-            <span>SaaS</span>
-          </figcaption>
           <div class="float-card__frame">
             <img src="assets/img/card-desktop.jpg" alt="Panel de sprints y analítica en modo oscuro en Kubo" loading="eager" />
           </div>
+          <span class="float-tag float-tag--lime float-tag--bl">
+            <i class="bx bx-trending-up"></i> +38% entregas
+          </span>
         </figure>
 
-        <!-- Left peeking blurred card -->
-        <figure class="float-card float-card--left-peek is-blurred" data-depth="0.02">
-          <figcaption class="float-card__meta">
-            <span>06 Sync</span>
-            <span>API</span>
-          </figcaption>
-          <div class="float-card__frame">
-            <img src="assets/img/card-collab.jpg" alt="" loading="lazy" />
-          </div>
-        </figure>
-
-        <!-- 03 Workflow (Soft blur) -->
-        <figure class="float-card float-card--03 is-blurred" data-depth="0.03">
-          <figcaption class="float-card__meta">
-            <span>03 Flujos</span>
-            <span>Automatiza</span>
-          </figcaption>
+        <!-- 03 Workflow -->
+        <figure class="float-card float-card--03" data-depth="0.03">
           <div class="float-card__frame">
             <img src="assets/img/card-workflow.jpg" alt="Tarjetas y flujos de trabajo automatizados" loading="lazy" />
           </div>
+          <span class="float-tag float-tag--dark float-tag--tr">
+            <i class="bx bx-bolt-circle"></i> Reglas activas
+          </span>
         </figure>
 
-        <!-- 04 Ritmo (Soft blur) -->
-        <figure class="float-card float-card--04 is-blurred" data-depth="0.045">
-          <figcaption class="float-card__meta">
-            <span>04 Equipo</span>
-            <span>Cultura</span>
-          </figcaption>
+        <!-- 04 Equipo -->
+        <figure class="float-card float-card--04" data-depth="0.045">
           <div class="float-card__frame">
             <img src="assets/img/card-speed.jpg" alt="Colaboración en equipo ágil y amigable" loading="lazy" />
           </div>
+          <span class="float-tag float-tag--orange float-tag--tl">
+            <i class="bx bx-group"></i> 4 en línea
+          </span>
         </figure>
 
-        <!-- 05 Orbit / Vistas (Medium sharp) -->
+        <!-- 05 Vistas -->
         <figure class="float-card float-card--05" data-depth="0.03">
-          <figcaption class="float-card__meta">
-            <span>05 Vistas</span>
-            <span>Tiempo real</span>
-          </figcaption>
           <div class="float-card__frame">
             <img src="assets/img/card-collab.jpg" alt="Componentes interactivos de tableros en Kubo" loading="lazy" />
           </div>
+          <span class="float-tag float-tag--dark float-tag--tl">
+            <i class="bx bx-check-double"></i> 24 listas
+          </span>
         </figure>
       </div>
 
@@ -165,15 +235,16 @@
               <span id="heroVariantText" class="selection-text">avanzan solos.</span>
             </span>
 
-            <!-- Interactive Variant Switcher Pill -->
+            <!-- Auto-rotating Variant Pill (still clickable to advance) -->
             <button
               type="button"
               id="variantToggleBtn"
               class="variant-pill"
-              title="Haz clic para cambiar la frase"
+              title="Cambia automáticamente · haz clic para adelantar"
               aria-label="Cambiar variante del titular"
             >
-              Vista <span id="variantCounter">1 / 3</span>
+              <i class="bx bx-refresh"></i>
+              <span>Vista <span id="variantCounter">1 / 3</span></span>
             </button>
 
             <!-- Blue collaborator cursor -->
@@ -192,67 +263,90 @@
         </p>
 
         <div class="d-flex flex-wrap justify-content-center gap-3 mt-4 pt-1">
-          <a href="#invitar" class="btn btn-kubo-dark">Empezar gratis</a>
-          <a href="#tablero" class="btn btn-kubo-light">Probar tablero</a>
+          <a href="#invitar" class="btn btn-kubo-dark d-inline-flex align-items-center gap-2">
+            <i class="bx bx-rocket"></i>
+            <span>Empezar gratis</span>
+          </a>
+          <a href="#tablero" class="btn btn-kubo-light d-inline-flex align-items-center gap-2">
+            <i class="bx bx-columns"></i>
+            <span>Probar tablero</span>
+          </a>
         </div>
 
         <!-- Mobile-only compact showcase grid -->
         <div class="row g-3 mt-5 d-lg-none hero-mobile-gallery">
           <div class="col-6">
-            <div class="mobile-preview-card">
-              <img src="assets/img/card-mobile.jpg" alt="Kubo en móvil" class="img-fluid rounded-3" />
-              <span class="mobile-preview-label">01 Tableros</span>
+            <div class="mobile-preview-card position-relative">
+              <img src="assets/img/card-mobile.jpg" alt="Kubo en móvil" class="img-fluid rounded-2" />
+              <span class="mobile-preview-tag"><i class="bx bx-mobile-alt"></i> Sync en vivo</span>
             </div>
           </div>
           <div class="col-6">
-            <div class="mobile-preview-card">
-              <img src="assets/img/card-desktop.jpg" alt="Sprints en Kubo" class="img-fluid rounded-3" />
-              <span class="mobile-preview-label">02 Sprints</span>
+            <div class="mobile-preview-card position-relative">
+              <img src="assets/img/card-desktop.jpg" alt="Sprints en Kubo" class="img-fluid rounded-2" />
+              <span class="mobile-preview-tag"><i class="bx bx-trending-up"></i> +38% ritmo</span>
             </div>
           </div>
         </div>
       </div>
 
       <!-- Bottom scroll indicator -->
-      <a href="#tablero" class="scroll-hint text-decoration-none z-2">
-        Desliza para explorar
+      <a href="#tablero" class="scroll-hint text-decoration-none z-2 d-inline-flex align-items-center gap-1">
+        <span>Desliza para explorar</span>
+        <i class="bx bx-down-arrow-alt"></i>
       </a>
     </section>
 
     <!-- ===== INTERACTIVE MINI-KANBAN PREVIEW ===== -->
     <section id="tablero" class="py-5 my-md-4">
       <div class="container">
-        <div class="d-flex flex-column flex-md-row align-items-md-end justify-content-between gap-3 mb-4">
+        <div class="d-flex flex-column flex-lg-row align-items-lg-end justify-content-between gap-3 mb-4">
           <div>
             <div class="eyebrow-row mb-2">
               <span class="eyebrow-num">01</span>
               <span class="eyebrow-label">TABLERO INTERACTIVO</span>
             </div>
             <h2 class="section-title-light mb-1">Muévelo como en Trello, más rápido.</h2>
-            <p class="section-sub-light mb-0">Haz clic en cualquier flecha o agrega una tarjeta para probar el flujo en vivo.</p>
+            <p class="section-sub-light mb-0">
+              Añade hasta <strong>9 tarjetas</strong>, edítalas, cambia su etiqueta, muévelas o elimínalas aquí mismo.
+            </p>
           </div>
 
-          <form id="addTaskForm" class="d-flex gap-2 add-task-form" autocomplete="off">
-            <input
-              type="text"
-              id="newTaskInput"
-              class="form-control kubo-input-light"
-              placeholder="Nueva tarjeta..."
-              maxlength="48"
-              aria-label="Título de nueva tarjeta"
-            />
-            <button type="submit" class="btn btn-kubo-dark flex-shrink-0">+ Añadir</button>
-          </form>
+          <div class="d-flex flex-column align-items-lg-end gap-2">
+            <span id="boardCapacityBadge" class="capacity-badge">
+              <i class="bx bx-layer"></i>
+              <span id="boardCapacityText">5 / 9 tarjetas</span>
+            </span>
+
+            <form id="addTaskForm" class="d-flex gap-2 add-task-form" autocomplete="off">
+              <input
+                type="text"
+                id="newTaskInput"
+                class="form-control kubo-input-light"
+                placeholder="Nueva tarjeta..."
+                maxlength="48"
+                aria-label="Título de nueva tarjeta"
+              />
+              <button type="submit" id="addTaskBtn" class="btn btn-kubo-dark d-inline-flex align-items-center gap-1 flex-shrink-0">
+                <i class="bx bx-plus"></i>
+                <span>Añadir</span>
+              </button>
+            </form>
+            <div id="boardLimitMsg" class="board-limit-msg d-none" role="status">
+              <i class="bx bx-info-circle"></i>
+              <span>Límite de 9 tarjetas alcanzado. Elimina una para crear otra.</span>
+            </div>
+          </div>
         </div>
 
         <div class="kanban-frame p-3 p-md-4">
           <div class="row g-3" id="kanbanBoard">
             <!-- Column: Backlog -->
             <div class="col-12 col-md-4">
-              <div class="kanban-col" data-col="backlog">
+              <div class="kanban-col kanban-col--backlog" data-col="backlog">
                 <div class="kanban-col__head d-flex align-items-center justify-content-between mb-3">
                   <span class="d-inline-flex align-items-center gap-2">
-                    <span class="col-dot col-dot--slate"></span>
+                    <i class="bx bx-inbox col-icon col-icon--indigo"></i>
                     <span class="fw-semibold">Por hacer</span>
                   </span>
                   <span class="col-count" data-count-for="backlog">2</span>
@@ -263,10 +357,10 @@
 
             <!-- Column: En progreso -->
             <div class="col-12 col-md-4">
-              <div class="kanban-col kanban-col--active" data-col="progress">
+              <div class="kanban-col kanban-col--progress" data-col="progress">
                 <div class="kanban-col__head d-flex align-items-center justify-content-between mb-3">
                   <span class="d-inline-flex align-items-center gap-2">
-                    <span class="col-dot col-dot--blue"></span>
+                    <i class="bx bx-loader-circle col-icon col-icon--blue"></i>
                     <span class="fw-semibold">En progreso</span>
                   </span>
                   <span class="col-count" data-count-for="progress">2</span>
@@ -277,10 +371,10 @@
 
             <!-- Column: Hecho -->
             <div class="col-12 col-md-4">
-              <div class="kanban-col" data-col="done">
+              <div class="kanban-col kanban-col--done" data-col="done">
                 <div class="kanban-col__head d-flex align-items-center justify-content-between mb-3">
                   <span class="d-inline-flex align-items-center gap-2">
-                    <span class="col-dot col-dot--lime"></span>
+                    <i class="bx bx-check-circle col-icon col-icon--green"></i>
                     <span class="fw-semibold">Hecho</span>
                   </span>
                   <span class="col-count" data-count-for="done">1</span>
@@ -293,7 +387,7 @@
       </div>
     </section>
 
-    <!-- ===== DARK PROCESS SECTION (Ref 3) ===== -->
+    <!-- ===== DARK PROCESS SECTION (Step 01 active by default) ===== -->
     <section id="proceso" class="py-4 py-md-5 px-2 px-md-4">
       <div class="container-fluid container-xxl px-0">
         <div class="process-shell">
@@ -306,9 +400,9 @@
           <p class="process-subtitle mb-5">Cuatro columnas, un solo equipo, cero brechas de entrega.</p>
 
           <div class="row g-3 g-lg-4" id="processSteps">
-            <!-- Step 01 -->
+            <!-- Step 01 (Active by default as requested) -->
             <div class="col-12 col-md-6 col-lg-3">
-              <article class="process-card h-100" data-step="0" tabindex="0" role="button" aria-pressed="false">
+              <article class="process-card is-active h-100" data-step="0" tabindex="0" role="button" aria-pressed="true">
                 <div class="process-card__meta d-flex justify-content-between align-items-center mb-3">
                   <span class="step-label">01 Captura</span>
                   <span class="step-week">Paso 1</span>
@@ -321,7 +415,7 @@
                   <span class="tag-pill">Backlog</span>
                   <span class="tag-pill">Etiquetas</span>
                 </div>
-                <span class="here-badge" aria-hidden="true">Estás aquí</span>
+                <span class="here-badge">Estás aquí</span>
               </article>
             </div>
 
@@ -344,9 +438,9 @@
               </article>
             </div>
 
-            <!-- Step 03 (Active by default like reference) -->
+            <!-- Step 03 -->
             <div class="col-12 col-md-6 col-lg-3">
-              <article class="process-card is-active h-100" data-step="2" tabindex="0" role="button" aria-pressed="true">
+              <article class="process-card h-100" data-step="2" tabindex="0" role="button" aria-pressed="false">
                 <div class="process-card__meta d-flex justify-content-between align-items-center mb-3">
                   <span class="step-label">03 Ejecuta</span>
                   <span class="step-week">Paso 3</span>
@@ -360,7 +454,7 @@
                   <span class="tag-pill">Sync</span>
                   <span class="tag-pill">Reglas</span>
                 </div>
-                <span class="here-badge">Estás aquí</span>
+                <span class="here-badge" aria-hidden="true">Estás aquí</span>
               </article>
             </div>
 
@@ -395,7 +489,7 @@
       </div>
     </section>
 
-    <!-- ===== COMPACT FEATURES STRIP ===== -->
+    <!-- ===== CAPABILITIES SECTION (Content-specific visuals) ===== -->
     <section id="funciones" class="py-5 my-md-3">
       <div class="container">
         <div class="eyebrow-row mb-2">
@@ -405,10 +499,11 @@
         <h2 class="section-title-light mb-4">Todo lo esencial, sin ruido.</h2>
 
         <div class="row g-3 g-md-4">
+          <!-- 01 Automation -->
           <div class="col-12 col-md-4">
             <div class="feature-card h-100">
               <div class="feature-card__img mb-3">
-                <img src="assets/img/card-workflow.jpg" alt="Automatización de tableros" class="img-fluid" />
+                <img src="assets/img/cap-automation.jpg" alt="Nodos conectados de automatización sin código en Kubo" class="img-fluid" />
               </div>
               <span class="feature-num">01 / Flujos</span>
               <h3 class="feature-title mt-2">Automatiza lo repetitivo</h3>
@@ -418,10 +513,11 @@
             </div>
           </div>
 
+          <!-- 02 Live Collaboration -->
           <div class="col-12 col-md-4">
             <div class="feature-card h-100">
               <div class="feature-card__img mb-3">
-                <img src="assets/img/card-collab.jpg" alt="Colaboración en tiempo real" class="img-fluid" />
+                <img src="assets/img/cap-collab.jpg" alt="Tablero colaborativo en vivo con múltiples cursores" class="img-fluid" />
               </div>
               <span class="feature-num">02 / Equipo</span>
               <h3 class="feature-title mt-2">Colaboración en vivo</h3>
@@ -431,10 +527,45 @@
             </div>
           </div>
 
+          <!-- 03 Speed / Instant Migration Visual -->
           <div class="col-12 col-md-4">
             <div class="feature-card h-100">
-              <div class="feature-card__img mb-3">
-                <img src="assets/img/card-speed.jpg" alt="Velocidad y simplicidad" class="img-fluid" />
+              <div class="feature-card__img mb-3 speed-visual d-flex flex-column justify-content-between p-3" aria-label="Importación en un clic desde Trello a Kubo">
+                <div class="d-flex align-items-center justify-content-between">
+                  <span class="speed-pill"><i class="bx bx-transfer-alt"></i> Importación 1-clic</span>
+                  <span class="speed-time">1.2s</span>
+                </div>
+
+                <div class="speed-bridge d-flex align-items-center justify-content-center gap-3 my-2">
+                  <div class="speed-node speed-node--source">
+                    <i class="bx bxl-trello"></i>
+                    <span>Trello</span>
+                  </div>
+
+                  <div class="speed-arrow-track">
+                    <span class="speed-arrow-dot"></span>
+                    <i class="bx bx-chevrons-right"></i>
+                  </div>
+
+                  <div class="speed-node speed-node--target">
+                    <svg class="speed-tess" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                      <rect x="3.5" y="3.5" width="25" height="25" rx="3" stroke="#E2FF4F" stroke-width="2.2" />
+                      <rect x="10" y="10" width="12" height="12" rx="1.5" stroke="#FFFFFF" stroke-width="2.2" />
+                      <path d="M4 4L10 10M28 4L22 10M4 28L10 22M28 28L22 22" stroke="#E2FF4F" stroke-width="1.8" stroke-linecap="round" />
+                    </svg>
+                    <span>Kubo</span>
+                  </div>
+                </div>
+
+                <div class="speed-bars">
+                  <div class="d-flex justify-content-between speed-bar-meta mb-1">
+                    <span><i class="bx bx-check-circle"></i> Tableros migrados</span>
+                    <span>100%</span>
+                  </div>
+                  <div class="speed-progress">
+                    <div class="speed-progress__fill"></div>
+                  </div>
+                </div>
               </div>
               <span class="feature-num">03 / Ritmo</span>
               <h3 class="feature-title mt-2">Rápido desde el primer día</h3>
@@ -448,7 +579,7 @@
     </section>
   </main>
 
-  <!-- ===== DARK INVITE / CONTACT & GIANT WORDMARK FOOTER (Ref 2) ===== -->
+  <!-- ===== DARK INVITE / CONTACT & GIANT WORDMARK FOOTER ===== -->
   <footer id="invitar" class="kubo-footer position-relative overflow-hidden">
     <div class="footer-glow" aria-hidden="true"></div>
 
@@ -485,8 +616,9 @@
           <div class="share-modal w-100">
             <div class="share-modal__head d-flex align-items-center justify-content-between mb-3">
               <span class="fw-semibold text-white">Compartir &ldquo;Tu próximo proyecto&rdquo;</span>
-              <button type="button" id="copyLinkBtn" class="copy-link-btn">
-                Copiar enlace
+              <button type="button" id="copyLinkBtn" class="copy-link-btn d-inline-flex align-items-center gap-1">
+                <i class="bx bx-copy"></i>
+                <span>Copiar enlace</span>
               </button>
             </div>
 
@@ -502,8 +634,9 @@
                 />
                 <span class="invite-role-tag d-none d-sm-inline">puede editar</span>
               </div>
-              <button type="submit" class="btn btn-lime flex-shrink-0">
-                Enviar invitación
+              <button type="submit" class="btn btn-lime d-inline-flex align-items-center justify-content-center gap-1 flex-shrink-0">
+                <i class="bx bx-send"></i>
+                <span>Enviar</span>
               </button>
             </form>
 
@@ -537,8 +670,9 @@
 
             <div class="share-modal__footer pt-3 d-flex align-items-center justify-content-between flex-wrap gap-2">
               <span class="share-modal__hint">¿Prefieres conversar?</span>
-              <button type="button" class="demo-link-btn" data-bs-toggle="modal" data-bs-target="#demoModal">
-                Agendar demo de 20 min
+              <button type="button" class="demo-link-btn d-inline-flex align-items-center gap-1" data-bs-toggle="modal" data-bs-target="#demoModal">
+                <i class="bx bx-calendar"></i>
+                <span>Agendar demo de 20 min</span>
               </button>
             </div>
           </div>
@@ -557,11 +691,14 @@
         <div class="d-flex flex-wrap justify-content-center gap-4">
           <a href="#tablero" class="footer-link">Tablero</a>
           <a href="#proceso" class="footer-link">Proceso</a>
-          <a href="#funciones" class="footer-link">Funciones</a>
+          <a href="#funciones" class="footer-link">Capacidades</a>
           <a href="#invitar" class="footer-link">Privacidad</a>
         </div>
 
-        <a href="#inicio" class="footer-link">Volver arriba ↑</a>
+        <a href="#inicio" class="footer-link d-inline-flex align-items-center gap-1">
+          <span>Volver arriba</span>
+          <i class="bx bx-up-arrow-alt"></i>
+        </a>
       </div>
     </div>
   </footer>
@@ -587,7 +724,10 @@
               <label for="demoEmail" class="form-label text-white small mb-1">Correo de trabajo</label>
               <input type="email" id="demoEmail" class="form-control demo-input" placeholder="nombre@empresa.com" required />
             </div>
-            <button type="submit" class="btn btn-lime w-100 mt-1">Confirmar solicitud</button>
+            <button type="submit" class="btn btn-lime w-100 mt-1 d-inline-flex align-items-center justify-content-center gap-2">
+              <i class="bx bx-check"></i>
+              <span>Confirmar solicitud</span>
+            </button>
           </form>
           <div id="demoSuccess" class="demo-success d-none mt-3">
             ¡Listo! Recibimos tu solicitud. Te enviaremos el enlace de la videollamada por correo.
