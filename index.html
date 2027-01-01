@@ -8,11 +8,11 @@
     name="description"
     content="Kubo es la plataforma tipo Trello diseñada para equipos que quieren organizar tareas, automatizar flujos y entregar proyectos a tiempo."
   />
-  <!-- Tesseract Inline SVG Favicon -->
+  <!-- Rotated Tesseract Inline SVG Favicon -->
   <link
     rel="icon"
     type="image/svg+xml"
-    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'%3E%3Crect x='3' y='3' width='26' height='26' rx='3' stroke='%230f1116' stroke-width='2.2'/%3E%3Crect x='9.5' y='9.5' width='13' height='13' rx='1.5' stroke='%233b5bff' stroke-width='2.2'/%3E%3Cpath d='M3.5 3.5L9.5 9.5M28.5 3.5L22.5 9.5M3.5 28.5L9.5 22.5M28.5 28.5L22.5 22.5' stroke='%230f1116' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'%3E%3Cg transform='rotate(18 16 16)'%3E%3Crect x='5' y='5' width='22' height='22' rx='2.5' stroke='%230f1116' stroke-width='2.1'/%3E%3Crect x='10.5' y='10.5' width='11' height='11' rx='1.5' stroke='%233b5bff' stroke-width='2.1'/%3E%3Cpath d='M5.5 5.5L10.5 10.5M26.5 5.5L21.5 10.5M5.5 26.5L10.5 21.5M26.5 26.5L21.5 21.5' stroke='%230f1116' stroke-width='1.7' stroke-linecap='round'/%3E%3C/g%3E%3C/svg%3E"
   />
 
   <!-- Google Fonts: Inter & JetBrains Mono -->
@@ -40,27 +40,15 @@
 <body class="dot-canvas">
   <!-- ===== TOP NAVIGATION ===== -->
   <header class="kubo-header fixed-top">
-    <nav class="container-fluid px-3 px-lg-5 py-3 d-flex align-items-center justify-content-between" aria-label="Navegación principal">
-      <!-- Mobile Hamburger (Asymmetric 3 bars -> animated X) -->
-      <button
-        type="button"
-        id="mobileMenuBtn"
-        class="hamburger-btn d-lg-none"
-        aria-label="Abrir menú de navegación"
-        aria-expanded="false"
-        aria-controls="mobileNavFloat"
-      >
-        <span class="ham-bar ham-bar--1"></span>
-        <span class="ham-bar ham-bar--2"></span>
-        <span class="ham-bar ham-bar--3"></span>
-      </button>
-
-      <!-- Tesseract Logo + Wordmark -->
+    <nav class="container-fluid px-3 px-lg-5 py-2 d-flex align-items-center justify-content-between" aria-label="Navegación principal">
+      <!-- Rotated Tesseract Logo + Wordmark (Left on mobile & desktop) -->
       <a href="#inicio" class="kubo-brand text-decoration-none d-inline-flex align-items-center gap-2">
         <svg class="tesseract-logo" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-          <rect class="t-outer" x="3.5" y="3.5" width="25" height="25" rx="3" stroke-width="2" />
-          <rect class="t-inner" x="10" y="10" width="12" height="12" rx="1.5" stroke-width="2" />
-          <path class="t-link" d="M4 4L10 10M28 4L22 10M4 28L10 22M28 28L22 22" stroke-width="1.75" stroke-linecap="round" />
+          <g transform="rotate(18 16 16)">
+            <rect class="t-outer" x="5" y="5" width="22" height="22" rx="2.5" stroke-width="2" />
+            <rect class="t-inner" x="10.5" y="10.5" width="11" height="11" rx="1.5" stroke-width="2" />
+            <path class="t-link" d="M5.5 5.5L10.5 10.5M26.5 5.5L21.5 10.5M5.5 26.5L10.5 21.5M26.5 26.5L21.5 21.5" stroke-width="1.65" stroke-linecap="round" />
+          </g>
         </svg>
         <span class="fw-semibold">Kubo</span>
       </a>
@@ -74,20 +62,19 @@
         <a href="#invitar" class="kubo-nav-link"><i class="bx bx-envelope"></i> Invitar</a>
       </div>
 
-      <!-- Right Side: Theme Switch Toggle -->
-      <div class="d-flex align-items-center gap-3">
-        <button
-          type="button"
-          id="themeToggle"
-          class="theme-switch"
-          role="switch"
-          aria-checked="false"
-          aria-label="Cambiar entre modo claro y oscuro"
-          title="Cambiar tema"
-        >
-          <span class="theme-switch__thumb"></span>
-        </button>
-      </div>
+      <!-- Mobile Hamburger (Right side on mobile only) -->
+      <button
+        type="button"
+        id="mobileMenuBtn"
+        class="hamburger-btn d-lg-none"
+        aria-label="Abrir menú de navegación"
+        aria-expanded="false"
+        aria-controls="mobileNavFloat"
+      >
+        <span class="ham-bar ham-bar--1"></span>
+        <span class="ham-bar ham-bar--2"></span>
+        <span class="ham-bar ham-bar--3"></span>
+      </button>
     </nav>
   </header>
 
@@ -171,13 +158,13 @@
           </span>
         </figure>
 
-        <!-- 02 Desktop -->
+        <!-- 02 Timeline -->
         <figure class="float-card float-card--02" data-depth="0.035">
           <div class="float-card__frame">
-            <img src="assets/img/card-desktop.jpg" alt="Panel de sprints y analítica en modo oscuro en Kubo" loading="eager" />
+            <img src="assets/img/card-timeline.jpg" alt="Cronograma visual y metas al día en Kubo" loading="eager" />
           </div>
           <span class="float-tag float-tag--lime float-tag--bl">
-            <i class="bx bx-trending-up"></i> +38% entregas
+            <i class="bx bx-calendar-check"></i> Cronograma vivo
           </span>
         </figure>
 
@@ -215,7 +202,7 @@
       <!-- Center Hero Content -->
       <div class="container position-relative z-2 text-center hero-center">
         <h1 class="hero-title mx-auto">
-          <span class="d-block">Organiza proyectos que</span>
+          <span class="d-block hero-title__lead">Organiza proyectos que</span>
 
           <span class="selection-wrapper d-inline-block mt-2 mt-md-3">
             <!-- Coral cursor tag -->
@@ -262,15 +249,17 @@
           equipo convierta ideas complejas en entregas rápidas.
         </p>
 
-        <div class="d-flex flex-wrap justify-content-center gap-3 mt-4 pt-1">
-          <a href="#invitar" class="btn btn-kubo-dark d-inline-flex align-items-center gap-2">
-            <i class="bx bx-rocket"></i>
-            <span>Empezar gratis</span>
-          </a>
-          <a href="#tablero" class="btn btn-kubo-light d-inline-flex align-items-center gap-2">
-            <i class="bx bx-columns"></i>
-            <span>Probar tablero</span>
-          </a>
+        <div class="d-flex justify-content-center mt-4 pt-1">
+          <div class="hero-btn-group d-inline-flex align-items-stretch" role="group" aria-label="Acciones principales">
+            <a href="#invitar" class="btn btn-kubo-dark d-inline-flex align-items-center justify-content-center gap-2">
+              <i class="bx bx-rocket"></i>
+              <span>Empezar gratis</span>
+            </a>
+            <a href="#tablero" class="btn btn-kubo-light d-inline-flex align-items-center justify-content-center gap-2">
+              <i class="bx bx-columns"></i>
+              <span>Probar tablero</span>
+            </a>
+          </div>
         </div>
 
         <!-- Mobile-only compact showcase grid -->
@@ -283,8 +272,8 @@
           </div>
           <div class="col-6">
             <div class="mobile-preview-card position-relative">
-              <img src="assets/img/card-desktop.jpg" alt="Sprints en Kubo" class="img-fluid rounded-2" />
-              <span class="mobile-preview-tag"><i class="bx bx-trending-up"></i> +38% ritmo</span>
+              <img src="assets/img/card-timeline.jpg" alt="Cronograma visual en Kubo" class="img-fluid rounded-2" />
+              <span class="mobile-preview-tag"><i class="bx bx-calendar-check"></i> Metas al día</span>
             </div>
           </div>
         </div>

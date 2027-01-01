@@ -10,34 +10,6 @@
   window.addEventListener("scroll", updateHeader, { passive: true });
   updateHeader();
 
-  // ---------- Theme Toggle Switch (Light / Dark) ----------
-  const themeToggle = document.getElementById("themeToggle");
-  const applyTheme = (isDark) => {
-    document.body.classList.toggle("theme-dark", isDark);
-    if (themeToggle) {
-      themeToggle.setAttribute("aria-checked", String(isDark));
-    }
-  };
-
-  try {
-    const saved = window.localStorage.getItem("kubo-theme");
-    if (saved === "dark") applyTheme(true);
-  } catch {
-    // ignore storage errors
-  }
-
-  if (themeToggle) {
-    themeToggle.addEventListener("click", () => {
-      const nextDark = !document.body.classList.contains("theme-dark");
-      applyTheme(nextDark);
-      try {
-        window.localStorage.setItem("kubo-theme", nextDark ? "dark" : "light");
-      } catch {
-        // ignore storage errors
-      }
-    });
-  }
-
   // ---------- Floating Mobile Navigation Drawer (scroll stays enabled!) ----------
   const mobileMenuBtn = document.getElementById("mobileMenuBtn");
   const mobileNavFloat = document.getElementById("mobileNavFloat");

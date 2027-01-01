@@ -36,116 +36,9 @@ body.dot-canvas {
   transition: background-color 0.25s ease, color 0.25s ease;
 }
 
-/* ---------- Dark Theme Toggle Support ---------- */
-body.theme-dark {
-  --bg-light: #0d0f17;
-  --ink: #f3f5fa;
-  --ink-muted: #98a0b5;
-  --border-light: rgba(255, 255, 255, 0.1);
-  background-color: #0d0f17;
-  background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
-  color: #f3f5fa;
-}
-
-body.theme-dark .kubo-header {
-  background: rgba(13, 15, 23, 0.82);
-  border-bottom-color: rgba(255, 255, 255, 0.06);
-}
-
-body.theme-dark .kubo-header.is-scrolled {
-  background: rgba(13, 15, 23, 0.94);
-  border-bottom-color: rgba(255, 255, 255, 0.1);
-}
-
-body.theme-dark .tesseract-logo .t-outer,
-body.theme-dark .tesseract-logo .t-link {
-  stroke: #f3f5fa;
-}
-
-body.theme-dark .tesseract-logo .t-inner {
-  stroke: var(--lime);
-}
-
-body.theme-dark .ham-bar {
-  background-color: #f3f5fa;
-}
-
-body.theme-dark .kubo-nav-link:hover {
-  background: rgba(255, 255, 255, 0.08);
-  color: #ffffff;
-}
-
-body.theme-dark .btn-kubo-light {
-  --bs-btn-color: #f3f5fa;
-  --bs-btn-bg: #161a29;
-  --bs-btn-border-color: rgba(255, 255, 255, 0.16);
-  --bs-btn-hover-color: #ffffff;
-  --bs-btn-hover-bg: #1e2336;
-  --bs-btn-hover-border-color: rgba(255, 255, 255, 0.3);
-  background-color: #161a29;
-  color: #f3f5fa;
-  border-color: rgba(255, 255, 255, 0.16);
-}
-
-body.theme-dark .btn-kubo-dark {
-  --bs-btn-color: #111606;
-  --bs-btn-bg: var(--lime);
-  --bs-btn-border-color: var(--lime);
-  --bs-btn-hover-color: #111606;
-  --bs-btn-hover-bg: #d7f53c;
-  --bs-btn-hover-border-color: #d7f53c;
-  background-color: var(--lime);
-  color: #111606;
-  border-color: var(--lime);
-}
-
-body.theme-dark .kanban-frame,
-body.theme-dark .feature-card {
-  background: #121624;
-  border-color: rgba(255, 255, 255, 0.09);
-}
-
-body.theme-dark .kanban-col {
-  background: #171c2d;
-  border-color: rgba(255, 255, 255, 0.08);
-}
-
-body.theme-dark .task-card {
-  background: #0f1320;
-  border-color: rgba(255, 255, 255, 0.09);
-}
-
-body.theme-dark .task-title,
-body.theme-dark .feature-title {
-  color: #f3f5fa;
-}
-
-body.theme-dark .task-move-btn,
-body.theme-dark .task-icon-btn {
-  background: rgba(255, 255, 255, 0.06);
-  border-color: rgba(255, 255, 255, 0.1);
-  color: #cbd2e6;
-}
-
-body.theme-dark .kubo-input-light {
-  background: #131726;
-  border-color: rgba(255, 255, 255, 0.16);
-  color: #ffffff;
-}
-
-body.theme-dark .kubo-input-light::placeholder {
-  color: #7c8499;
-}
-
-body.theme-dark .capacity-badge {
-  background: #171c2d;
-  border-color: rgba(255, 255, 255, 0.12);
-  color: #e2e8f8;
-}
-
 /* ---------- Header / Nav ---------- */
 .kubo-header {
-  background: rgba(246, 246, 243, 0.8);
+  background: rgba(246, 246, 243, 0.84);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   border-bottom: 1px solid rgba(15, 17, 22, 0.05);
@@ -154,20 +47,20 @@ body.theme-dark .capacity-badge {
 }
 
 .kubo-header.is-scrolled {
-  background: rgba(246, 246, 243, 0.94);
+  background: rgba(246, 246, 243, 0.95);
   border-bottom-color: var(--border-light);
 }
 
-/* Tesseract Logo */
+/* Rotated Tesseract Logo */
 .kubo-brand {
   color: var(--ink);
-  font-size: 1rem;
+  font-size: 0.95rem;
   letter-spacing: -0.025em;
 }
 
 .tesseract-logo {
-  width: 26px;
-  height: 26px;
+  width: 24px;
+  height: 24px;
   transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -181,7 +74,7 @@ body.theme-dark .capacity-badge {
 }
 
 .kubo-brand:hover .tesseract-logo {
-  transform: rotate(90deg) scale(1.04);
+  transform: rotate(90deg) scale(1.06);
 }
 
 /* Desktop nav links */
@@ -189,58 +82,22 @@ body.theme-dark .capacity-badge {
   display: inline-flex;
   align-items: center;
   gap: 0.38rem;
-  font-size: 0.84rem;
+  font-size: 0.82rem;
   font-weight: 500;
   color: var(--ink-muted);
   text-decoration: none;
-  padding: 0.42rem 0.78rem;
+  padding: 0.36rem 0.72rem;
   border-radius: 4px;
   transition: color 0.15s ease, background-color 0.15s ease;
 }
 
 .kubo-nav-link i {
-  font-size: 1rem;
+  font-size: 0.98rem;
 }
 
 .kubo-nav-link:hover {
   color: var(--ink);
   background: rgba(15, 17, 22, 0.05);
-}
-
-/* Theme toggle switch (matching reference screenshots) */
-.theme-switch {
-  position: relative;
-  width: 50px;
-  height: 28px;
-  border-radius: 999px;
-  border: 1px solid rgba(15, 17, 22, 0.12);
-  background: #23262d;
-  padding: 0;
-  cursor: pointer;
-  flex-shrink: 0;
-  transition: background-color 0.22s ease, border-color 0.22s ease;
-}
-
-.theme-switch__thumb {
-  position: absolute;
-  top: 3px;
-  right: 3px;
-  width: 20px;
-  height: 20px;
-  border-radius: 50%;
-  background: #ffffff;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
-  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.22s ease;
-}
-
-body.theme-dark .theme-switch {
-  background: #2c2f38;
-  border-color: rgba(255, 255, 255, 0.12);
-}
-
-body.theme-dark .theme-switch__thumb {
-  transform: translateX(-22px);
-  background: var(--lime);
 }
 
 /* ---------- Asymmetric Animated Hamburger Button (Ref 1 & 2) ---------- */
@@ -293,10 +150,11 @@ body.theme-dark .theme-switch__thumb {
 /* ---------- Floating Mobile Navigation Panel (Ref 2) ---------- */
 .mobile-nav-float {
   position: fixed;
-  top: 72px;
+  top: 58px;
   left: 14px;
   right: 14px;
   max-width: 420px;
+  margin-left: auto;
   z-index: 1045;
   pointer-events: none;
   opacity: 0;
@@ -611,6 +469,47 @@ body.theme-dark .theme-switch__thumb {
   color: var(--lime-ink);
   transform: translateY(-1px);
   box-shadow: 0 8px 22px rgba(226, 255, 79, 0.28);
+}
+
+/* Fused Hero CTA Button Group */
+.hero-btn-group {
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: 0 12px 28px rgba(15, 17, 22, 0.12);
+  border: 1px solid var(--ink);
+  background: var(--ink);
+}
+
+.hero-btn-group .btn {
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  margin: 0;
+  white-space: nowrap;
+  padding: 0.68rem 1.25rem;
+}
+
+.hero-btn-group .btn:hover,
+.hero-btn-group .btn:focus-visible {
+  transform: none;
+}
+
+.hero-btn-group .btn-kubo-light {
+  border-left: 1px solid rgba(15, 17, 22, 0.12) !important;
+}
+
+@media (max-width: 575.98px) {
+  .hero-btn-group {
+    width: 100%;
+    max-width: 340px;
+  }
+
+  .hero-btn-group .btn {
+    flex: 1 1 50%;
+    font-size: 0.82rem;
+    padding: 0.68rem 0.65rem;
+    gap: 0.35rem !important;
+  }
 }
 
 /* ---------- Modern Floating Hero Cards with Pinned Tags ---------- */
@@ -1581,8 +1480,8 @@ body.theme-dark .theme-switch__thumb {
   }
 
   .cursor-tag--orange {
-    top: -22px;
-    left: 6px;
+    top: -26px;
+    left: 2px;
   }
 
   .cursor-tag--blue {
@@ -1596,8 +1495,18 @@ body.theme-dark .theme-switch__thumb {
 }
 
 @media (max-width: 575.98px) {
+  .hero-canvas {
+    padding-top: 5.5rem;
+  }
+
   .hero-title {
-    font-size: 2.15rem;
+    font-size: clamp(1.75rem, 7.6vw, 2.15rem);
+    line-height: 1.15;
+  }
+
+  .hero-title__lead {
+    font-size: clamp(1.42rem, 6.4vw, 1.85rem);
+    white-space: nowrap;
   }
 
   .process-shell {
