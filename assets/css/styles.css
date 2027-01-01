@@ -505,38 +505,46 @@ body.dot-canvas {
   box-shadow: 0 8px 22px rgba(226, 255, 79, 0.28);
 }
 
-/* Fused Hero CTA Button Group with Inner Gradient Blend */
+/* Fused Hero CTA Button Group (solid distinct colors, no gradient) */
 .hero-btn-group {
   border-radius: 6px;
   overflow: hidden;
   box-shadow: 0 12px 28px rgba(15, 17, 22, 0.14);
   border: 1px solid rgba(15, 17, 22, 0.18);
-  background: linear-gradient(90deg, #0f1116 0%, #0f1116 45%, #e6e7ec 55%, #ffffff 100%);
+  background: #ffffff;
 }
 
 .hero-btn-group .btn {
   border: none !important;
   border-radius: 0 !important;
   box-shadow: none !important;
-  background: transparent !important;
   margin: 0;
   white-space: nowrap;
   padding: 0.72rem 1.35rem;
-  transition: opacity 0.15s ease, filter 0.15s ease;
+  transition: background-color 0.15s ease, color 0.15s ease;
 }
 
 .hero-btn-group .btn-kubo-dark {
+  background-color: var(--ink) !important;
   color: #ffffff !important;
 }
 
-.hero-btn-group .btn-kubo-light {
-  color: var(--ink) !important;
+.hero-btn-group .btn-kubo-dark:hover,
+.hero-btn-group .btn-kubo-dark:focus-visible {
+  background-color: #232733 !important;
+  transform: none;
 }
 
-.hero-btn-group .btn:hover,
-.hero-btn-group .btn:focus-visible {
+.hero-btn-group .btn-kubo-light {
+  background-color: #ffffff !important;
+  color: var(--ink) !important;
+  border-left: 1px solid rgba(15, 17, 22, 0.14) !important;
+}
+
+.hero-btn-group .btn-kubo-light:hover,
+.hero-btn-group .btn-kubo-light:focus-visible {
+  background-color: #f3f4f8 !important;
   transform: none;
-  opacity: 0.88;
 }
 
 @media (max-width: 575.98px) {

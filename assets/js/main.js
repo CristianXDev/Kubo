@@ -493,18 +493,3 @@
     });
   }
 })();
-eFeedback(`¡Invitación enviada a ${email}!`);
-    });
-  }
-
-  // ---------- Demo Modal Form ----------
-  const demoForm = document.getElementById("demoForm");
-  const demoSuccess = document.getElementById("demoSuccess");
-  if (demoForm && demoSuccess) {
-    demoForm.addEventListener("submit", (e) => {
-      e.preventDefault();
-      demoSuccess.classList.remove("d-none");
-      demoForm.reset();
-    });
-  }
-})();
